@@ -471,7 +471,6 @@ const portraitRig=(()=>{
  return {picture,mountAll,react}
 })()
 
-
 // Each chapter cycles through a different board challenge before its boss.
 let objective=0,seals=[]
 const chapterStep=()=> (s.stage-1)%5
@@ -1002,7 +1001,6 @@ function soundtrack(){
  if(fight&&b%2===0)tone(115,.23,'triangle',0,.064,42)
  },340)
 }
-
 
 const key='mittaria.chaos.v1'
 let s=freshState(),auto=false,busy=false,selected=-1,board=[],hp,maxhp,foe,cap,ward,timer,energy,tt,loop,drag,dialogName=''
