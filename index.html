@@ -286,6 +286,20 @@ main,#page,#battle{overflow:clip}
  .cut .skinned.compact{height:auto}
 }
 @media(max-width:365px){#enemy{padding:5px 8px}#enemy .row{gap:3px}#enemy .row:first-child{font-size:10px}}
+/* Keep the subtitle clear of the logo between phone and square side-panel widths. */
+@media(max-aspect-ratio:1/1){
+ .eyebrow{margin-top:-3px;padding:3px 8%;font-size:clamp(9px,1.4dvh,13px)}
+ .titleHero{top:calc(20dvh + var(--top) + 9px)}
+}
+@media(min-aspect-ratio:3/4) and (max-aspect-ratio:1/1){
+ .titleHero .fly{right:17%;top:22%;width:17%}
+ .titleHero{left:49%}
+ .stand .fly{right:26%;top:17%;width:14%}
+ .stand{top:21dvh;height:109dvh;left:54%}
+ .stand>.figure.compact{height:46dvh;left:47%;top:0}
+ .rail{top:31%;gap:2dvh}.rail.right{top:34%}
+ .map .unit img{height:7.2dvh}.map .panel{gap:6px}
+}
 </style>
 <main><div id="paintDefs"></div>
 <section id="battle" hidden>
