@@ -270,6 +270,22 @@ canvas.skinned{scale:1.087;pointer-events:none;display:block}
 #grid button:nth-child(odd){background:linear-gradient(140deg,#374e7e,#283769)}
 #grid svg{width:92%;height:92%}
 #grid .sel{outline-color:#fff}
+/* Keep the tall illustration outside the tab-navigation scroll area. */
+main,#page,#battle{overflow:clip}
+.stand{display:block}
+.stand>.figure.compact{position:absolute;top:9%;left:50%;translate:-50% 0;margin:0;object-position:center}
+.danger{color:#ffb38e}
+.cut>div{max-width:96%;right:3%;padding-left:14%}
+.rail .badge{min-height:44px}
+@media(max-aspect-ratio:1/1){
+ .stand>.figure.compact{left:46%;top:6%;width:58%;height:min(42dvh,95vw)}
+ .stand .fly{right:24%;top:16%;width:17%}
+ .stand{height:min(110dvh,229vw);left:55%}
+ .cut>div{right:4%;top:57%}
+ .cut .skinned{height:129%}
+ .cut .skinned.compact{height:auto}
+}
+@media(max-width:365px){#enemy{padding:5px 8px}#enemy .row{gap:3px}#enemy .row:first-child{font-size:10px}}
 </style>
 <main><div id="paintDefs"></div>
 <section id="battle" hidden>
@@ -427,7 +443,7 @@ const portraitRig=(()=>{
      if(target.stamp!==stamp||!canvas.isConnected)return
      if(!s.fx||gl.isContextLost()){canvas.replaceWith(img);return}
      requestAnimationFrame(frame)
-     if(ms-last<32||document.hidden)return
+     if(ms-last<32||document.hidden||dialogName)return
      let dt=Math.min((ms-last)/1000,.06);last=ms
      const t=ms*.001+seed,d=ms*.001-response
      const wave=d<1.2?Math.sin(Math.PI*d/1.2):0
@@ -509,6 +525,23 @@ function notifyCharge(previous){
  if(energy.some((n,i)=>n===8&&previous[i]!==8))toast('Skill ready! Tap CAST for a free attack.')
 }
 
+// Starting in chapter 2 prolonged boss encounters enter Fury.
+// The clock counts swaps. A skill itself never advances it.
+const furyLimit=()=>[14,12,11,10][zone()]
+const canRage=()=>boss()&&s.stage>=10
+const fury=()=>canRage()&&turns>=furyLimit()
+function intent(){
+ const attack=(fury()?'Fury':'Attack')+' in '+timer
+ return canRage()&&!fury()?attack+' · Fury '+(furyLimit()-turns):attack
+}
+function retaliation(){
+ const strength=(boss()?44:38)+3.3*s.stage**.87
+ const n=Math.round(strength*(boss()?1.55:1)*(fury()?1.6:1)*(1-.12*supports(1)))
+ tone(146,.3,'triangle',0,.11,36)
+ hp=Math.max(0,hp-n);timer=fury()?2:3
+ burst((fury()?'FURY  ':'')+'HP −'+n)
+ animateEl($('#party'),[{transform:'translateY(0)'},{transform:'translateY(8%) scale(1.08)'},{transform:'none'}],300)
+}
 
 const gallery={"12": ["Lore"], "14": ["Lore"], "24": ["Lore"], "25": ["Lore"], "28": ["Lore"], "29": ["Lore"], "30": ["Lore"], "35": ["Lore"], "37": ["Lore"], "38": ["Lore"], "39": ["Lore"], "42": ["Lore"], "act0": ["Mitria"], "act1": ["Mitria"], "act2": ["Mitria"], "act3": ["Mitria"], "st0": ["Sticker"], "st1": ["Sticker"], "st2": ["Sticker"], "st3": ["Sticker"], "st4": ["Sticker"], "st5": ["Sticker"], "st6": ["Sticker"], "st7": ["Sticker"], "st8": ["Sticker"], "st9": ["Sticker"], "st10": ["Sticker"], "st11": ["Sticker"], "st12": ["Sticker"], "st13": ["Sticker"], "st14": ["Sticker"], "st15": ["Sticker"], "st16": ["Sticker"], "st17": ["Sticker"], "st18": ["Sticker"], "st19": ["Sticker"], "st20": ["Sticker"], "st21": ["Sticker"], "st22": ["Sticker"], "st23": ["Sticker"], "stk0": ["Sticker"], "stk1": ["Sticker"], "stk2": ["Sticker"], "stk3": ["Sticker"], "stk4": ["Sticker"], "stk5": ["Sticker"], "stk6": ["Sticker"], "stk7": ["Sticker"], "stk8": ["Sticker"], "stk9": ["Sticker"], "stk10": ["Sticker"], "stk11": ["Sticker"], "stk12": ["Sticker"], "stk13": ["Sticker"], "stk14": ["Sticker"], "stk15": ["Sticker"], "stk16": ["Sticker"], "stk17": ["Sticker"], "stk18": ["Sticker"], "stk19": ["Sticker"], "ch0": ["Chibi"], "ch1": ["Chibi"], "ch2": ["Chibi"], "ch3": ["Chibi"], "ch4": ["Chibi"], "ch5": ["Chibi"], "ch6": ["Chibi"], "ch7": ["Chibi"], "ch8": ["Chibi"], "ch9": ["Chibi"], "ch10": ["Chibi"], "ch11": ["Chibi"], "chp0": ["Chibi"], "chp1": ["Chibi"], "chp2": ["Chibi"], "chp3": ["Chibi"], "chp4": ["Chibi"], "chp5": ["Chibi"], "chp6": ["Chibi"], "chp7": ["Chibi"], "chp8": ["Chibi"], "chp9": ["Chibi"], "chp10": ["Chibi"], "chp11": ["Chibi"], "blue0": ["Lo"], "blue1": ["Lo"], "blue2": ["Lo"], "blue3": ["Lo"], "comic0": ["Prelude"], "comic1": ["Prelude"], "comic2": ["Prelude"], "comic3": ["Prelude"], "comic4": ["Prelude"], "comic5": ["Prelude"], "comic6": ["Prelude"], "comic7": ["Prelude"], "comic8": ["Prelude"], "comic9": ["Prelude"], "comic10": ["Prelude"], "comic11": ["Prelude"], "comic12": ["Prelude"], "comic13": ["Prelude"], "comic14": ["Prelude"], "comic15": ["Prelude"], "comic16": ["Prelude"], "comic17": ["Prelude"], "cover0": ["Prelude"], "cover1": ["Prelude"], "bird10": ["Mittamita"], "bird11": ["Mittamita"], "bird4": ["Mittamita"], "bird5": ["Mittamita"], "bird6": ["Mittamita"], "bird7": ["Mittamita"], "bird8": ["Mittamita"], "bird9": ["Mittamita"], "fire0": ["Mittamita"], "fire2": ["Mittamita"], "gm1": ["Mittamita"], "gm7": ["Mittamita"], "lo1": ["Lo"], "lo2": ["Lo"], "lo3": ["Lo"], "lo4": ["Lo"], "lo5": ["Lo"], "lo6": ["Lo"], "lo7": ["Lo"], "lo8": ["Lo"], "logo": ["Logo"], "vis0": ["Mittamita"], "vis1": ["Mittamita"], "wtg10": ["Way to Gods"], "wtg12": ["Way to Gods"], "wtg13": ["Way to Gods"], "wtg14": ["Way to Gods"], "wtg15": ["Way to Gods"], "wtg17": ["Way to Gods"], "wtg2": ["Way to Gods"], "wtg26": ["Way to Gods"], "wtg3": ["Way to Gods"], "wtg31": ["Way to Gods"], "wtg34": ["Way to Gods"], "wtg35": ["Way to Gods"], "wtg36": ["Way to Gods"], "wtg7": ["Way to Gods"], "wtg8": ["Way to Gods"], "wtg9": ["Way to Gods"]}, config={"posthogKey": "", "posthogHost": "", "googleClientId": ""}
 let audioCtx,turns=0,started=0,attempt=0,activeFilter='all',page=0
@@ -606,7 +639,7 @@ function readSave(value){
 }
 function checkpoint(){
  if(!busy&&hp&&foe&&board.length===42){
- s.progress={stage:s.stage,board:board.slice(),energy:energy.slice(),hp,foe,timer,ward,objective,seals:seals.slice(),turns,elapsed:Math.max(0,Date.now()-started)};persist()
+ s.progress={stage:s.stage,cap,board:board.slice(),energy:energy.slice(),hp,foe,timer,ward,objective,seals:seals.slice(),turns,elapsed:Math.max(0,Date.now()-started)};persist()
  }
 }
 function resume(){
@@ -614,7 +647,7 @@ function resume(){
  if(p){
  if(Number.isInteger(p.objective)&&p.objective>=0&&p.objective<=1e7)objective=p.objective
  if(Array.isArray(p.seals)&&p.seals.length<=3&&p.seals.every(i=>seals.includes(i)))seals=[...new Set(p.seals)]
- if(boss()&&[0,1,2].includes(p.ward))ward=p.ward;board=p.board;hp=Math.min(maxhp,p.hp);foe=Math.min(cap,p.foe);timer=p.timer;energy=p.energy;turns=p.turns;if(!turns&&p.objective===undefined&&chapterStep()===1)energy[0]=8;started=Date.now()-p.elapsed;if(matches().length||!best())fresh();draw();renderBattle();checkpoint()}
+ if(boss()&&[0,1,2].includes(p.ward))ward=p.ward;board=p.board;hp=Math.min(maxhp,p.hp);foe=Number.isSafeInteger(p.cap)&&p.cap>0?Math.min(cap,Math.ceil(p.foe*cap/p.cap)):!p.turns&&p.objective===undefined?cap:Math.min(cap,p.foe);timer=p.timer;energy=p.energy;turns=p.turns;if(!turns&&p.objective===undefined&&chapterStep()===1)energy[0]=8;started=Date.now()-p.elapsed;if(matches().length||!best())fresh();draw();renderBattle();checkpoint()}
 }
 function downloadJSON(value,name){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value)],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
@@ -668,7 +701,7 @@ arcade:"M5 6H19Q22 7 23 18Q21 22 16 16H8Q3 22 1 18Q2 7 5 6ZM5 11H10M7.5 8.5V13.5
 medal:"M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V21M7 21H17"
 }
 const ico=(id,c='')=>`<svg class="ico ${c}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[id]}"/></svg>`
-const cash=(k,v)=>`<span class="cash ${k}">${ico(k)}${Number(v).toLocaleString('en-US')}</span>`
+const cash=(k,v)=>`<span title="${({coin:'Coins',ticket:'Summon tickets',crystal:'Crystals',events:'Festival stars'})[k]}" class="cash ${k}">${ico(k)}${Number(v).toLocaleString('en-US')}</span>`
 const resources=()=>cash('coin',s.gold)+cash('crystal',s.crystal)+cash('ticket',s.tickets)+cash('events',s.stars)
 const bios=[
 'Stranded in the Chaos Dimension, Mitria channels crystals into Michio’s Magitech. She refuses to lose another sister to the Void.',
@@ -682,7 +715,7 @@ const bios=[
 const elements=['Flame','Frost','Light','Shade','Heart'], counters=[1,0,3,2], classes=['Arcanist','Engineer','Striker','Reaper','Healer','Guardian','Blaster','Medic']
 const pad=x=>String(x).padStart(2,'0')
 const nowDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Bangkok'}).format(new Date())
-let view='home',slot=0,activeHero=0,fadeTimer,rolling=false,slotMode=false
+let view='home',slot=0,fadeTimer,rolling=false
 const fileKey=i=>i?key+'.'+i:key
 const freshState=()=>({...structuredClone(baseState),stage:1,gold:500,crystal:500,lv:[1,1,0,0,1,0,0,1],team:[0,1,4,7],pull:0,win:0,exp:Array(8).fill(0),tree:Array(8).fill(0),mode:Array(8).fill(0),tickets:5,stars:0,lead:0,style:[0,0,0,0,1,1,1,1],daily:0,login:'',claims:[],bgm:true,fx:true,alias:'Traveler',stamp:0})
 function upgradeSave(v,o,num,arr){
@@ -697,7 +730,6 @@ function upgradeSave(v,o,num,arr){
 }
 function getSlot(i){try{let d=localStorage.getItem(fileKey(i));return d?readSave(d):null}catch{return null}}
 function persist(){if(slot<0)return;try{s.stamp=Date.now();localStorage.setItem(fileKey(slot),JSON.stringify(s));localStorage.setItem(key+'.last',slot);storageError=false}catch{storageError=true;toast('Storage unavailable. Export a save from Settings.')}}
-const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 function scene(id,html){
  if(rolling)return
  stopAuto();closeBox();view=id;drag=null
@@ -712,7 +744,7 @@ function topbar(label,back='hub()'){
 }
 function portrait(n,c=''){return portraitRig.picture(s.style[n]?mini[n]:n<4?'rig'+n:full[n],'figure '+c+(n>=4||s.style[n]?' compact':''))}
 function intro(){
- scene('home',`<div class="titleHero">${portraitRig.picture('rig4','coverHero')}${portraitRig.picture(48,'fly')}</div><div class="titleMenu">${pic('logo','titleLogo')}<div class="eyebrow">CHAOS DIMENSION</div><div class="titleActions">${menuBtn('play','New Game','newGame()',anySave())}${menuBtn('load','Load Game','slots(false)',!anySave())}${menuBtn('settings','Settings','settings()',true)}</div></div><div class="corner">MITTARIA &nbsp; / &nbsp; TEAM PLAYTEST</div><div class="corner right">VER. 0.4</div>`)
+ scene('home',`<div class="titleHero">${portraitRig.picture('rig4','coverHero')}${portraitRig.picture(48,'fly')}</div><div class="titleMenu">${pic('logo','titleLogo')}<div class="eyebrow">CHAOS DIMENSION</div><div class="titleActions">${menuBtn('play','New Game','newGame()',anySave())}${menuBtn('load','Load Game','slots(false)',!anySave())}${menuBtn('settings','Settings','settings()',true)}</div></div><div class="corner">MITTARIA &nbsp; / &nbsp; TEAM PLAYTEST</div><div class="corner right">VER. 0.4.1</div>`)
 }
 function anySave(){return [0,1,2].some(i=>getSlot(i))}
 function slotOccupied(i){try{return localStorage.getItem(fileKey(i))!=null}catch{return false}}
@@ -727,7 +759,6 @@ function startSlot(i,isNew){
  slot=i;s=v;resume();track('play_clicked');save();music(0);if(isNew)prologue(0);else hub()
 }
 function slots(create){
- slotMode=create
  modal(create?'Select a slot':'Load Game',[0,1,2].map(i=>{
  const a=getSlot(i)
  return `<button class="slot" ${!create&&!a?'disabled':''} onclick="startSlot(${i},${create})">${a?pic(mini[a.lead]):ico('plus')}<span><small>SLOT ${pad(i+1)}</small><b>${a?a.alias+' · Stage '+a.stage:'Empty slot'}</b>${a?(a.stamp?new Date(a.stamp).toLocaleString('en-GB'):'Previous version'):''}</span>${ico('next')}</button>`
@@ -765,7 +796,7 @@ function stageMap(){
  scene('map',`${topbar('Stage')}<div class="split"><div class="showcase"><div class="field" style="--bgx:${z%2*100}%;--bgy:${Math.floor(z/2)*100}%"></div>${monster()}<div class="caption"><small>${boss()?'BOSS':'ENEMY'}　/　${elements[counters[weak()]]}</small><h1>${enemyName()}</h1></div></div><div class="panel"><small>CHAPTER ${pad(Math.floor((s.stage-1)/5)+1)}</small><h1>${places[z]}</h1><div class="nodes">${Array.from({length:5},(_,i)=>`<span class="${start+i===s.stage?'current':start+i<s.stage?'done':''}">${i===4?ico('medal'):pad(start+i)}</span>`).join('')}</div>
  <div class="info">${gem(weak())}<span>Weakness · ${elements[weak()]}<br><small>${boss()?'×1.60':'×1.35'} DAMAGE</small></span></div>
  <div class="goalRow">${missionRibbon()}<b>+10 stars</b></div>${lineup()}<div class="payout">${cash('coin',stageGold())}${cash('crystal',boss()?150:35)}<span>+${xpGain()} EXP</span></div>
- ${menuBtn('battle',(turns?'Resume':'Start')+' Stage '+s.stage,'battle()')}${menuBtn('team','Team Settings','team()',true)}</div></div>`)
+ ${menuBtn('battle',((turns||foe<cap)?'Resume':'Start')+' Stage '+s.stage,'battle()')}${menuBtn('team','Team Settings','team()',true)}</div></div>`)
 }
 
 
@@ -784,7 +815,6 @@ function team(){
  scene('team',topbar('Team Settings')+`<div class="centerPanel"><small>FORMATION　 /　 2 HEROES + 2 COMPANIONS</small><h1>Active Team</h1>${lineup()}<p>Team HP ${s.team.reduce((a,n)=>a+health(n),0)}　·　ATK ${s.team.reduce((a,n)=>a+attack(n),0)}</p><div class="row"><b>All characters</b><button class="pill" onclick="albums()">Memory Cards ${ico('next')}</button></div><div class="squad">${names.map((_,n)=>unit(n)).join('')}</div><p>Select a character to change formation, train or set skills. Swapping members restarts this encounter.</p>${menuBtn('stage','Stage '+s.stage,'stageMap()')}</div>`)
 }
 function detail(n,tab=0){
- activeHero=n
  const l=s.lv[n],e=color[n],has=s.team.includes(n)
  let desc=[
  `<div class="stats"><div>HP<b>${health(n)}</b></div><div>ATK<b>${attack(n)}</b></div><div>Combo<b>+35%</b></div></div>
@@ -887,14 +917,14 @@ function battle(){
  $('#party').innerHTML=monster()
  $('#place').textContent=places[z]+'  /  '+pad(s.stage)
  weather();renderBattle();draw();track('battle_entered')
- if(!turns&&!ward&&s.tutorial&&s.stage>1&&s.stage<5)toast(missionText())
+ if(!turns&&!objective&&!ward&&s.tutorial&&s.stage>1&&s.stage<5)toast(missionText())
  if(ward&&!turns){
- modal('Prism Ward','<p>'+enemyName()+' is shielded. Break both layers to finish the boss.</p><p>Match '+elements[weak()]+', cast a '+elements[weak()]+' skill, or reach a two-chain combo. Shattering the ward delays the next attack.</p>'+btn('Fight','closeBox()'),'closeBox()','BOSS　 /　 '+pad(s.stage))
+ modal('Prism Ward','<p>'+enemyName()+' is shielded. Break both layers to finish the boss.</p><p>Match '+elements[weak()]+', cast a '+elements[weak()]+' skill, or reach a two-chain combo. Shattering the ward delays the next attack.</p>'+(canRage()?'<p>Fury begins on move '+furyLimit()+'. Attacks then hit 60% harder and repeat every two moves.</p>':'')+btn('Fight','closeBox()'),'closeBox()','BOSS　 /　 '+pad(s.stage))
  }else if(!s.tutorial){s.tutorial=true;save();modal('First contact',talk('chp5','Michio','Swap adjacent crystals to match three in a line. Try the highlighted pair.')+`<p>${elements[weak()]} hits the enemy’s weakness. Match hearts to heal. Charge a teammate with eight matching crystals, then tap their portrait.</p>`+btn('Start battle','closeBox();hint()'),'closeBox()','FIELD GUIDE')}
 }
 function renderBattle(){
  $('#party').classList.toggle('shield',!!ward)
- $('#enemy').innerHTML=`<div class="row"><b>${enemyName()}</b><span>Attack in ${timer}</span></div><div class="gauge"><i style="width:${foe/cap*100}%"></i></div><div class="row"><span class="weak">${gem(weak())} ${ward?"Ward ×"+ward+" · ":"Weak · "}${elements[weak()]}</span>${missionRibbon()}<span>${foe} / ${cap}</span></div>`
+ $('#enemy').innerHTML=`<div class="row"><b>${enemyName()}</b><span class="${fury()?'danger':''}">${intent()}</span></div><div class="gauge"><i style="width:${foe/cap*100}%"></i></div><div class="row"><span class="weak">${gem(weak())} ${ward?"Ward ×"+ward+" · ":"Weak · "}${elements[weak()]}</span>${missionRibbon()}<span>${foe} / ${cap}</span></div>`
  $('#life').innerHTML=`<b>HP</b><div class="gauge"><i style="width:${hp/maxhp*100}%"></i></div><b>${hp} / ${maxhp}</b>`
  $('#skills').innerHTML=s.team.map((n,i)=>`<button aria-label="${names[n]} · ${spell(n)} · ${energy[i]} of 8" style="--c:${colors[color[n]]}" class="${energy[i]>=8?'ready':''}" onclick="cast(${i})">${pic(n<4?full[n]:mini[n])}${gem(color[n])}<span>${energy[i]>=8?'CAST':names[n]+' '+energy[i]+'/8'}</span><i style="width:${energy[i]*12.5}%"></i></button>`).join('')
 }
@@ -909,7 +939,7 @@ function cutin(n){
  tone(90,.56,'triangle',0,.13,1120);music(2)
 }
 function victory(){
- const won=objectiveProgress()>=bonusTarget(),goal=goalName();if(won){s.stars+=10;track('stage_bonus')}
+ const hadSnowball=!!s.lv[5],won=objectiveProgress()>=bonusTarget(),goal=goalName();if(won){s.stars+=10;track('stage_bonus')}
  const old=s.stage,g=stageGold(),xp=xpGain(),c=boss()?150:35,card=reward(),talking=dialogues[old],b=boss(),count=turns
  track('stage_cleared',{turns,boss:b,elapsed:Math.round((Date.now()-started)/1000),remaining_hp:Math.round(hp/maxhp*100)})
  let leveled=s.team.filter(n=>{let l=s.lv[n];addXP(n,xp);return s.lv[n]>l})
@@ -918,7 +948,7 @@ function victory(){
  if(auto&&!boss()&&!talking){battle();toggle(true);toast('Stage '+old+' clear · +'+xp+' EXP');return}
  hub()
  modal(b?'Boss Cleared':'Stage Clear',`<div class="payout">${cash('coin',g)}${cash('crystal',c)}<b>+${xp} EXP</b></div><div class="goalRow">${goal} ${won?cash('events',10):'<span>Bonus missed</span>'}</div>`+(leveled.length?`<p>Level up · ${leveled.map(n=>names[n]).join(' / ')}</p>`:'')+
- (talking?talk(...talking):'')+(old===5?'<p>Snowball joined the roster!</p>':'')+
+ (talking?talk(...talking):'')+(old===5?(hadSnowball?'<p>Snowball gained a level!</p>':'<p>Snowball joined the roster!</p>'):'')+
  (card?`<button class="slot" onclick="cardDetail('${card}')">${pic(card)}<span><small>NEW MEMORY</small><b>${titleOf(card)}</b>${effects[effect(card)]}</span>${ico('next')}</button>`:'<p>Complete collection · Extra 100 coins</p>')+
  btn('Next · Stage '+s.stage,boss()?'stageMap()':'battle()')+btn('Team Hub','hub()',true),'hub()','STAGE '+old+'　 /　 '+count+(count===1?' MOVE':' MOVES'))
 }
@@ -928,7 +958,7 @@ function settings(){
  (slot>=0?btn('Export save','downloadJSON(s,&quot;Mittaria-Save&quot;)'):'')+btn('Import save','importPrompt()',true)+btn('Load Game','slots(false)',true)+
  (slot>=0?btn('Restore previous backup','reviewSave(localStorage.getItem(fileKey(slot)+&quot;.backup&quot;))',true):'')+
  btn('How to play','help()',true)+`<p>Manual moves ${t.manual_move||0} · Auto ${t.auto_move||0}<br>How fun was your session?</p><div class="lineup">${[1,2,3,4,5].map(n=>`<button class="${s.rating===n?'active':''}" onclick="rate(${n})">${n}</button>`).join('')}</div>`+
- btn('Export playtest stats','downloadJSON({stats:s.stats,events:s.history},&quot;Mittaria-Playtest&quot;)',true)+btn('Title screen','intro()',true),'closeBox()','SYSTEM　 /　 0.4')
+ btn('Export playtest stats','downloadJSON({stats:s.stats,events:s.history},&quot;Mittaria-Playtest&quot;)',true)+btn('Title screen','intro()',true),'closeBox()','SYSTEM　 /　 0.4.1')
 }
 async function importSave(el){
  const f=el.files?.[0];el.value=''
@@ -978,9 +1008,9 @@ const key='mittaria.chaos.v1'
 let s=freshState(),auto=false,busy=false,selected=-1,board=[],hp,maxhp,foe,cap,ward,timer,energy,tt,loop,drag,dialogName=''
 function save(){persist()}
 function toast(t){clearTimeout(tt);$('#toast').textContent=t;tt=setTimeout(()=>$('#toast').textContent='',1800)}
-function modal(t,html,back='closeBox()',tag='MITTARIA'){stopAuto();dialogName=t;$('#modal').innerHTML='<article aria-label="'+t+'">'+(back?'<button class="close" aria-label="Close" onclick="'+back+'">×</button>':'')+'<em>'+tag+'</em><h2>'+t+'</h2>'+html+'</article>'}
+function modal(t,html,back='closeBox()',tag='MITTARIA'){stopAuto();$('#page').inert=$('#battle').inert=true;dialogName=t;$('#modal').innerHTML='<article aria-label="'+t+'">'+(back?'<button class="close" aria-label="Close" onclick="'+back+'">×</button>':'')+'<em>'+tag+'</em><h2>'+t+'</h2>'+html+'</article>'}
 function btn(t,fn,b=false){return '<button class="'+(b?'blue':'gold')+'" onclick="'+fn+'">'+t+'</button>'}
-function closeBox(){dialogName='';$('#modal').innerHTML=''}
+function closeBox(){$('#page').inert=$('#battle').inert=false;dialogName='';$('#modal').innerHTML=''}
 const boss=()=>s.stage%5===0,zone=()=>Math.floor((s.stage-1)/5)%4,places=['Falling Land','Burning Forest','Mirror Realm','Way to Gods'],enemies=['Frostwing','Cinder Fox','Veil Wisp','Jade Sentinel'],bosses=['Snowball · Ice Dragon','Void Phoenix','Hollow Empress','Celestial Wyrm'],lvl=()=>s.team.reduce((a,i)=>a+s.lv[i],0)
 function init(){
  closeBox();ward=boss()?2:0;turns=0;started=Date.now();selected=-1;energy=[0,0,0,0];timer=3;prepareStage();hp=maxhp=s.team.reduce((a,n)=>a+health(n),0);foe=cap=Math.round((245+53*s.stage+1.12*s.stage**1.48)*(boss()?2.14:1.13));fresh();checkpoint()
@@ -1028,7 +1058,7 @@ async function move(i,j){
  for(let x=0;x<7;x++){let col=[];for(let y=35+x;y>=0;y-=7)if(!a.includes(y))col.push(board[y]);for(let y=35+x;y>=0;y-=7){if(!col.length)filled.push(y);board[y]=col.length?col.shift():random(5)}}
  draw(filled,'drop');await pause(235);a=matches()
  }
- if(foe&&--timer<=0){let n=Math.round(((boss()?44:38)+3.3*s.stage**.87)*(boss()?1.55:1));n=Math.round(n*(1-.12*supports(1)));tone(146,.3,'triangle',0,.11,36);hp=Math.max(0,hp-n);timer=3;burst('HP −'+n);$('#party').animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],220)}
+ if(foe&&--timer<=0)retaliation()
  if(!best()){fresh();draw();toast('Board reshuffled')}else notifyCharge(previous)
  finish()
 }
