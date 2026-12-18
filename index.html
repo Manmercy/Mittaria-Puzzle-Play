@@ -4,7 +4,7 @@ button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:p
 @media(hover:hover){button:hover:not(:disabled){filter:brightness(1.09)}.badge:hover i{translate:0 -4px;rotate:-6deg}}
 [hidden],#modal:empty,#toast:empty,#zoom:empty,#chat:empty{display:none!important}
 svg,img{display:block;pointer-events:none}svg{width:1.8em;height:1.8em;flex-shrink:0}.ico{width:1.48em;height:1.48em}
-h1,h2,h3,p{margin:0}h1,h2{font-weight:850;line-height:1.12;letter-spacing:-.045em}h1{font-size:clamp(26px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px)}p{font-weight:500;line-height:1.5}small,em{font-weight:800;font-size:11px;letter-spacing:.12em;font-style:normal}b,strong{font-weight:800}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.12;letter-spacing:-.045em}h1{font-size:clamp(26px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px)}p{font-weight:500;line-height:1.5}small,em{font-weight:700;font-size:11px;letter-spacing:.12em;font-style:normal}b,strong{font-weight:700}
 main,#page,#battle{position:absolute;inset:0;height:100dvh;overflow:hidden;isolation:isolate}
 main{background:var(--sky) center 47%/cover}
 #page{display:flex;flex-direction:column;animation:enter .35s ease-out;background:linear-gradient(#152d5888,transparent 25%,transparent 65%,#14285866)}
@@ -13,13 +13,13 @@ main{background:var(--sky) center 47%/cover}
 @keyframes wind{to{transform:translate3d(5%,19%,0)}}@keyframes enter{from{opacity:0;translate:0 8px}}@keyframes float{50%{transform:translateY(-5%) rotate(-2deg)}}@keyframes rest{50%{transform:translateY(-.55%) rotate(.4deg)}}@keyframes turn{to{rotate:360deg}}@keyframes shine{0%,50%{left:-50%}100%{left:142%}}@keyframes appear{from{opacity:.2;scale:.92;translate:0 14px}}
 .low *{animation:none!important;transition:none!important}.low .fx,.low #weather{display:none}
 .titleHero,.stand{position:absolute;left:28%;top:4%;height:112%;translate:-50% 0;aspect-ratio:.61;filter:drop-shadow(1px 8px 8px #28448755)}
-.titleHero>img:first-child,.stand>.figure{width:100%;height:100%;object-fit:contain;object-position:50% top;animation:rest 4s ease-in-out infinite}
+.titleHero>.coverHero,.stand>.figure{width:100%;height:100%;object-fit:contain;object-position:50% top;animation:rest 4s ease-in-out infinite}
 .fly{position:absolute;width:38%;top:30%;right:-11%;animation:float 2.6s ease-in-out infinite}
 .titleMenu{position:absolute;left:72%;top:50%;translate:-50% -50%;width:min(45vw,76dvh);text-align:center;display:grid;justify-items:center;gap:2vh}
 .titleLogo{width:100%;filter:drop-shadow(0 6px 7px #0f286079);animation:appear .6s}
-.eyebrow{font-size:clamp(10px,1.3vw,17px);letter-spacing:.32em;font-weight:850;text-shadow:0 1px 6px #1a2269;background:linear-gradient(90deg,transparent,#152e65ae 25% 75%,transparent);padding:5px 9%}
+.eyebrow{font-size:clamp(10px,1.3vw,17px);letter-spacing:.32em;font-weight:800;text-shadow:0 1px 6px #1a2269;background:linear-gradient(90deg,transparent,#152e65ae 25% 75%,transparent);padding:5px 9%}
 .titleActions{display:grid;width:min(85%,320px);gap:12px;margin-top:2vh}
-.action,.gold,.blue,.pill,.arrows,.round,.back{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #fff9;border-radius:30px;padding:12px 18px;min-height:45px;background:var(--glass);font-weight:750;box-shadow:0 3px 10px #18377b2b}
+.action,.gold,.blue,.pill,.arrows,.round,.back{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #fff9;border-radius:30px;padding:12px 18px;min-height:45px;background:var(--glass);font-weight:700;box-shadow:0 3px 10px #18377b2b}
 .action,.gold,.blue{width:100%}.action,.gold,.stageButton{position:relative;overflow:hidden;color:#263355;background:linear-gradient(#fff0ad,#ffc565);border:1px solid #fff1c7;box-shadow:inset 0 0 0 2px #ffd575,0 3px 0 #ac7143,0 6px 15px #25367340}
 .action:not(.light):after,.stageButton:after{content:"";position:absolute;inset:-100% auto -100% -50%;width:20%;transform:skew(-28deg);background:linear-gradient(90deg,transparent,#ffffffe0,transparent);animation:shine 3.7s ease infinite}
 .action{justify-content:space-between}.action.light,.blue{background:linear-gradient(120deg,#fff,#dfecfc);box-shadow:0 3px 8px #20367923,inset 0 0 0 1px #d7e0f3;color:var(--ink);border-color:#fff}
@@ -36,7 +36,7 @@ main{background:var(--sky) center 47%/cover}
 .account img{height:54px;width:54px;object-fit:cover;object-position:top;border-radius:50%;background:linear-gradient(#bae7ff,#d2b6ff);border:2px solid white}
 .account b,.account small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:17vw}.account small{color:#ffdc82}
 .money{margin-left:auto;gap:clamp(4px,1vw,14px)}
-.cash{justify-content:center;display:inline-flex;gap:5px;white-space:nowrap;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.cash{justify-content:center;display:inline-flex;gap:5px;white-space:nowrap;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 .money .cash{background:#132846ce;color:white;min-width:64px;border:1px solid #bcd9ff80;border-radius:24px;padding:5px 12px}
 .cash .ico{width:19px;height:19px;filter:drop-shadow(0 1px 1px #1113);stroke-width:1.6}
 .coin .ico,.slot>.coin{fill:#ffd866;color:#c27a0b}.crystal .ico,.slot>.crystal{fill:#8df3ff;color:#2c88df}.events.cash .ico{fill:#ffa5ca;color:#da4988}.ticket .ico,.slot>.ticket{color:#8560d2;fill:#dcc6ff}
@@ -56,9 +56,9 @@ main{background:var(--sky) center 47%/cover}
 .rail i{width:clamp(40px,6.5vh,64px);aspect-ratio:1;background:linear-gradient(140deg,#fffffff7,#daebffc9);border:1px solid white;box-shadow:inset 0 0 0 3px #e1eaff,0 4px 12px #1227584d;color:#215eb0}
 .rail i svg{fill:#93d5ff}.rail .events i,.rail .daily i{color:#973664}.rail .events i svg,.rail .daily i svg{fill:#ffadc7}.rail .quest i svg{fill:#ffe39b;stroke:#8d5d28}
 .badge u{position:absolute;top:-2px;right:1px;border-radius:50%;height:12px;width:12px;background:#ff4264;border:2px solid white}
-.badge span{font-weight:750;font-size:13px}.rail span{background:#172e59de;color:white;padding:2px 9px;border-radius:7px;margin-top:-10px;z-index:1}
+.badge span{font-weight:700;font-size:13px}.rail span{background:#172e59de;color:white;padding:2px 9px;border-radius:7px;margin-top:-10px;z-index:1}
 .hubLaunch{position:absolute;bottom:calc(var(--bottom) + 96px);width:min(88%,430px);left:50%;transform:translateX(-50%);justify-content:center;gap:15px}
-.stageButton{font-size:clamp(19px,2.6vh,27px);font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;justify-content:space-around;gap:15px;padding:11px 20px;border-radius:12px 30px 12px 12px;min-width:60%;line-height:1.15}
+.stageButton{font-size:clamp(19px,2.6vh,27px);font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;justify-content:space-around;gap:15px;padding:11px 20px;border-radius:12px 30px 12px 12px;min-width:60%;line-height:1.15}
 .stageButton small{font-size:9px;display:block;letter-spacing:.16em;margin-bottom:4px}
 .dock{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);background:linear-gradient(130deg,#fffffff7,#e4ebffff);border:2px solid white;border-radius:24px;box-shadow:0 6px 24px #23346c55;justify-content:space-around;padding:12px 6px 9px;width:min(94%,680px);color:#25416c}
 .dock button{min-width:0;flex:1}.dock .home i{margin-top:-26px;border-radius:50%;padding:11px;background:linear-gradient(135deg,#68c5fe,#3450cb);color:#fff;box-shadow:0 0 0 4px white,0 6px 10px #0c4c903b}.dock .home span{color:#286dce}.dock .summon svg{fill:#ffdb71}
@@ -137,7 +137,7 @@ article>img.full{max-height:46dvh}article[aria-label="Prelude"]{gap:0}article[ar
 #skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6cqw}
 #skills button{height:19cqw;border-radius:3cqw .8cqw;border:2px solid var(--c);position:relative;overflow:hidden;background:linear-gradient(145deg,#fff,var(--c))}
 #skills img{width:100%;height:100%;object-fit:cover;object-position:50% 9%}
-#skills span{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#111e42ed 28%);font-size:2.65cqw;line-height:1.35;font-weight:850;padding:1.5cqw 0 1.1cqw}
+#skills span{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#111e42ed 28%);font-size:2.65cqw;line-height:1.35;font-weight:800;padding:1.5cqw 0 1.1cqw}
 #skills i{position:absolute;bottom:0;left:0;max-height:1cqw;background:var(--c)}
 #skills .ready{box-shadow:0 0 14px var(--c);animation:charge 1s ease-in-out infinite alternate}
 #skills .ready span{color:#ffea87;letter-spacing:.14em}
@@ -219,8 +219,59 @@ article>img.full{max-height:46dvh}article[aria-label="Prelude"]{gap:0}article[ar
 .shield .monWrap:after{content:"";position:absolute;width:min(88cqh,84cqw);aspect-ratio:1;background:radial-gradient(circle,transparent 49%,#9addff45 65%,#fff9 70%);border:2px solid #c4f9ff;border-radius:50%;box-shadow:0 0 14px #8bdfff,inset 0 0 14px #9afaff;animation:float 3s ease-in-out infinite}
 .tree svg{margin:0 auto 7px}.tree small{display:block;font-size:10px;margin-top:5px}.learnt small{color:white}
 article[aria-label="Prelude"] h2{margin-bottom:18px}
+/* Pose surfaces use a transparent overscan area for the joint arcs. */
+canvas.skinned{scale:1.087;pointer-events:none;display:block}
+.stand>.skinned,.titleHero>.skinned.coverHero,.person .skinned{animation:none}
+.stand>.skinned.compact{animation:float 4s ease-in-out infinite}
+.storyHero{position:absolute;inset:6% 8% 0 32%;filter:drop-shadow(0 6px 10px #06163467)}
+.storyHero>*{width:100%;height:129%;object-fit:contain;object-position:center top}
+.goalRow,.objective{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.goalRow{font-size:13px;color:#465797}.goalRow b{color:#895c0f;font-size:12px}
+.objective{justify-content:center;font-size:13px;font-weight:700;white-space:nowrap}
+.objective .ico{color:#dd832a;fill:#ffd264;width:1.2em;height:1.2em}
+.objective.won{color:#187662}#enemy .objective{background:#ffffff1a;padding:1px 7px;border-radius:20px;font-weight:600;font-size:12px}#enemy .won{color:#96ffd6}
+#grid .seal:after{content:"";position:absolute;inset:2%;border:2px solid #ffe99d;border-radius:18%;box-shadow:0 0 5px #ffd56b,inset 0 0 8px #ffde88;background:linear-gradient(45deg,transparent 43%,#ffe697 44%,#ffd878 49%,#fa9e49 51%,transparent 53%)}
+#grid .seal:before{content:"";position:absolute;width:23%;height:23%;bottom:4%;right:6%;rotate:45deg;z-index:1;border-radius:25%;border:2px solid #fff1ae;background:#e48319}
+.rail .story svg{fill:#dad6ff;stroke:#654aaf}.rail .archiveIcon svg{fill:#a1edec;stroke:#237889}.rail .hat svg{fill:#ffbbe3;stroke:#aa4681}
+.stand{top:8%;height:124%;width:min(68vw,87dvh)}
+.stand .fly{right:4%;top:26%;width:26%}
+.stand .compact{width:62%;height:49%;margin:5% auto}
+.mission b,.feature b{font-weight:700}
+#toast{bottom:17%}body[data-view=battle] #toast{top:19%;bottom:auto;font-size:13px}
+@media(max-aspect-ratio:1/1){
+ .storyHero{inset:10% 0 0}
+ .stand{top:max(16.5dvh,134px);height:min(114dvh,243vw);width:129%;left:55%}
+ .stand .fly{right:19%;top:27%;width:17%}
+ .stand .compact{width:52%;height:min(48dvh,97vw);margin:7% auto}
+ .feature,.mission{border-radius:6px 16px 6px 6px}
+ .rail button{min-width:15vw}.rail.right{top:35%}
+ .rail span{font-size:10px}.rail.left{left:2vw}.rail.right{right:2vw}
+ .rail i{width:min(12vw,6.6dvh)}.rail{gap:2.4vh}
+ #enemy .objective{font-size:clamp(9px,2.65vw,12px);padding:1px 5px;gap:3px}
+ #enemy .weak{font-size:clamp(9px,2.7vw,12px);gap:3px}
+ .objective{font-size:12px}
+ .storyHero>.figure{height:122%}
+ .payout{padding:0 4px}
+ .map .panel{gap:8px}.map .nodes{padding:1px}
+ .map .panel>.action.light{padding:6px 12px;min-height:34px}
+ .titleHero{height:95%;width:112%;left:52%}.titleHero .fly{right:9%;top:27%;width:21%}
+}
+@media(max-width:420px) and (max-height:740px){
+ .map .panel,.gacha .panel{gap:6px;padding:12px}
+ .map .unit img{height:7.3dvh}.map .unit small{display:none}
+ .map .info small{display:none}.map .info{padding:2px 9px}.map .info svg{height:24px;width:24px}
+ .map .nodes span{width:25px;font-size:10px}.map h1,.gacha h1{font-size:22px}
+ .map .action,.gacha .panel button.gold,.gacha .panel button.blue{min-height:34px;padding:6px 12px}
+ .map .panel>small,.gacha .panel>small{display:none}.map .panel{max-height:55dvh}
+ .rail{gap:1.8vh}.rail.right{top:31%}.stand{top:20%}
+ .gacha .panel>p{font-size:12px}.gacha .panel{max-height:59dvh}
+}
+#grid button{background:linear-gradient(140deg,#435985,#2c4071);box-shadow:inset 0 1px 1px #bdeaff50,inset 0 -3px 2px #0d183942}
+#grid button:nth-child(odd){background:linear-gradient(140deg,#374e7e,#283769)}
+#grid svg{width:92%;height:92%}
+#grid .sel{outline-color:#fff}
 </style>
-<main>
+<main><div id="paintDefs"></div>
 <section id="battle" hidden>
 <div id="world">
 <div id="arena"><div class="field"></div><div id="weather"></div><div id="party"></div><div id="enemy"></div><div id="burst"></div></div>
@@ -232,12 +283,233 @@ article[aria-label="Prelude"] h2{margin-bottom:18px}
 <input type="file" id="file" accept=".json" hidden onchange="importSave(this)">
 </main>
 <script>
-const art={"0": "assets/0.webp", "10": "assets/10.webp", "11": "assets/11.webp", "12": "assets/12.webp", "14": "assets/14.webp", "15": "assets/15.webp", "16": "assets/16.webp", "17": "assets/17.webp", "18": "assets/18.webp", "19": "assets/19.webp", "20": "assets/20.webp", "21": "assets/21.webp", "22": "assets/22.webp", "23": "assets/23.webp", "24": "assets/24.webp", "25": "assets/25.webp", "26": "assets/26.webp", "27": "assets/27.webp", "28": "assets/28.webp", "29": "assets/29.webp", "30": "assets/30.webp", "35": "assets/35.webp", "37": "assets/37.webp", "38": "assets/38.webp", "39": "assets/39.webp", "42": "assets/42.webp", "47": "assets/47.webp", "48": "assets/48.webp", "50": "assets/50.webp", "52": "assets/52.webp", "54": "assets/54.webp", "55": "assets/55.webp", "56": "assets/56.webp", "57": "assets/57.webp", "58": "assets/58.webp", "60": "assets/60.webp", "61": "assets/61.webp", "8": "assets/8.webp", "9": "assets/9.webp", "act0": "assets/act0.webp", "act1": "assets/act1.webp", "act2": "assets/act2.webp", "act3": "assets/act3.webp", "atrium": "assets/atrium.webp", "bird10": "assets/bird10.webp", "bird11": "assets/bird11.webp", "bird4": "assets/bird4.webp", "bird5": "assets/bird5.webp", "bird6": "assets/bird6.webp", "bird7": "assets/bird7.webp", "bird8": "assets/bird8.webp", "bird9": "assets/bird9.webp", "blue0": "assets/blue0.webp", "blue1": "assets/blue1.webp", "blue2": "assets/blue2.webp", "blue3": "assets/blue3.webp", "ch0": "assets/ch0.webp", "ch1": "assets/ch1.webp", "ch10": "assets/ch10.webp", "ch11": "assets/ch11.webp", "ch2": "assets/ch2.webp", "ch3": "assets/ch3.webp", "ch4": "assets/ch4.webp", "ch5": "assets/ch5.webp", "ch6": "assets/ch6.webp", "ch7": "assets/ch7.webp", "ch8": "assets/ch8.webp", "ch9": "assets/ch9.webp", "chief": "assets/chief.webp", "chp0": "assets/chp0.webp", "chp1": "assets/chp1.webp", "chp10": "assets/chp10.webp", "chp11": "assets/chp11.webp", "chp2": "assets/chp2.webp", "chp3": "assets/chp3.webp", "chp4": "assets/chp4.webp", "chp5": "assets/chp5.webp", "chp6": "assets/chp6.webp", "chp7": "assets/chp7.webp", "chp8": "assets/chp8.webp", "chp9": "assets/chp9.webp", "comic0": "assets/comic0.webp", "comic1": "assets/comic1.webp", "comic10": "assets/comic10.webp", "comic11": "assets/comic11.webp", "comic12": "assets/comic12.webp", "comic13": "assets/comic13.webp", "comic14": "assets/comic14.webp", "comic15": "assets/comic15.webp", "comic16": "assets/comic16.webp", "comic17": "assets/comic17.webp", "comic2": "assets/comic2.webp", "comic3": "assets/comic3.webp", "comic4": "assets/comic4.webp", "comic5": "assets/comic5.webp", "comic6": "assets/comic6.webp", "comic7": "assets/comic7.webp", "comic8": "assets/comic8.webp", "comic9": "assets/comic9.webp", "cover0": "assets/cover0.webp", "cover1": "assets/cover1.webp", "fields": "assets/fields.webp", "fire0": "assets/fire0.webp", "fire2": "assets/fire2.webp", "gm1": "assets/gm1.webp", "gm7": "assets/gm7.webp", "lo1": "assets/lo1.webp", "lo2": "assets/lo2.webp", "lo3": "assets/lo3.webp", "lo4": "assets/lo4.webp", "lo5": "assets/lo5.webp", "lo6": "assets/lo6.webp", "lo7": "assets/lo7.webp", "lo8": "assets/lo8.webp", "loFlight": "assets/loFlight.webp", "lobotMini": "assets/lobotMini.webp", "logo": "assets/logo.webp", "machine": "assets/machine.webp", "mob": "assets/mob.webp", "neroMini": "assets/neroMini.webp", "snowMini": "assets/snowMini.webp", "st0": "assets/st0.webp", "st1": "assets/st1.webp", "st10": "assets/st10.webp", "st11": "assets/st11.webp", "st12": "assets/st12.webp", "st13": "assets/st13.webp", "st14": "assets/st14.webp", "st15": "assets/st15.webp", "st16": "assets/st16.webp", "st17": "assets/st17.webp", "st18": "assets/st18.webp", "st19": "assets/st19.webp", "st2": "assets/st2.webp", "st20": "assets/st20.webp", "st21": "assets/st21.webp", "st22": "assets/st22.webp", "st23": "assets/st23.webp", "st3": "assets/st3.webp", "st4": "assets/st4.webp", "st5": "assets/st5.webp", "st6": "assets/st6.webp", "st7": "assets/st7.webp", "st8": "assets/st8.webp", "st9": "assets/st9.webp", "stk0": "assets/stk0.webp", "stk1": "assets/stk1.webp", "stk10": "assets/stk10.webp", "stk11": "assets/stk11.webp", "stk12": "assets/stk12.webp", "stk13": "assets/stk13.webp", "stk14": "assets/stk14.webp", "stk15": "assets/stk15.webp", "stk16": "assets/stk16.webp", "stk17": "assets/stk17.webp", "stk18": "assets/stk18.webp", "stk19": "assets/stk19.webp", "stk2": "assets/stk2.webp", "stk3": "assets/stk3.webp", "stk4": "assets/stk4.webp", "stk5": "assets/stk5.webp", "stk6": "assets/stk6.webp", "stk7": "assets/stk7.webp", "stk8": "assets/stk8.webp", "stk9": "assets/stk9.webp", "vis0": "assets/vis0.webp", "vis1": "assets/vis1.webp", "wtg10": "assets/wtg10.webp", "wtg12": "assets/wtg12.webp", "wtg13": "assets/wtg13.webp", "wtg14": "assets/wtg14.webp", "wtg15": "assets/wtg15.webp", "wtg17": "assets/wtg17.webp", "wtg2": "assets/wtg2.webp", "wtg26": "assets/wtg26.webp", "wtg3": "assets/wtg3.webp", "wtg31": "assets/wtg31.webp", "wtg34": "assets/wtg34.webp", "wtg35": "assets/wtg35.webp", "wtg36": "assets/wtg36.webp", "wtg7": "assets/wtg7.webp", "wtg8": "assets/wtg8.webp", "wtg9": "assets/wtg9.webp"}, $=s=>document.querySelector(s), pic=(i,c='')=>'<img draggable="false" class="'+c+'" src="'+art[i]+'">',pause=ms=>new Promise(r=>setTimeout(r,ms))
+const art={"0": "assets/0.webp", "10": "assets/10.webp", "11": "assets/11.webp", "12": "assets/12.webp", "14": "assets/14.webp", "15": "assets/15.webp", "16": "assets/16.webp", "17": "assets/17.webp", "18": "assets/18.webp", "19": "assets/19.webp", "20": "assets/20.webp", "21": "assets/21.webp", "22": "assets/22.webp", "23": "assets/23.webp", "24": "assets/24.webp", "25": "assets/25.webp", "26": "assets/26.webp", "27": "assets/27.webp", "28": "assets/28.webp", "29": "assets/29.webp", "30": "assets/30.webp", "35": "assets/35.webp", "37": "assets/37.webp", "38": "assets/38.webp", "39": "assets/39.webp", "42": "assets/42.webp", "47": "assets/47.webp", "48": "assets/48.webp", "50": "assets/50.webp", "52": "assets/52.webp", "54": "assets/54.webp", "55": "assets/55.webp", "56": "assets/56.webp", "57": "assets/57.webp", "58": "assets/58.webp", "60": "assets/60.webp", "61": "assets/61.webp", "8": "assets/8.webp", "9": "assets/9.webp", "act0": "assets/act0.webp", "act1": "assets/act1.webp", "act2": "assets/act2.webp", "act3": "assets/act3.webp", "atrium": "assets/atrium.webp", "bird10": "assets/bird10.webp", "bird11": "assets/bird11.webp", "bird4": "assets/bird4.webp", "bird5": "assets/bird5.webp", "bird6": "assets/bird6.webp", "bird7": "assets/bird7.webp", "bird8": "assets/bird8.webp", "bird9": "assets/bird9.webp", "blue0": "assets/blue0.webp", "blue1": "assets/blue1.webp", "blue2": "assets/blue2.webp", "blue3": "assets/blue3.webp", "ch0": "assets/ch0.webp", "ch1": "assets/ch1.webp", "ch10": "assets/ch10.webp", "ch11": "assets/ch11.webp", "ch2": "assets/ch2.webp", "ch3": "assets/ch3.webp", "ch4": "assets/ch4.webp", "ch5": "assets/ch5.webp", "ch6": "assets/ch6.webp", "ch7": "assets/ch7.webp", "ch8": "assets/ch8.webp", "ch9": "assets/ch9.webp", "chief": "assets/chief.webp", "chp0": "assets/chp0.webp", "chp1": "assets/chp1.webp", "chp10": "assets/chp10.webp", "chp11": "assets/chp11.webp", "chp2": "assets/chp2.webp", "chp3": "assets/chp3.webp", "chp4": "assets/chp4.webp", "chp5": "assets/chp5.webp", "chp6": "assets/chp6.webp", "chp7": "assets/chp7.webp", "chp8": "assets/chp8.webp", "chp9": "assets/chp9.webp", "comic0": "assets/comic0.webp", "comic1": "assets/comic1.webp", "comic10": "assets/comic10.webp", "comic11": "assets/comic11.webp", "comic12": "assets/comic12.webp", "comic13": "assets/comic13.webp", "comic14": "assets/comic14.webp", "comic15": "assets/comic15.webp", "comic16": "assets/comic16.webp", "comic17": "assets/comic17.webp", "comic2": "assets/comic2.webp", "comic3": "assets/comic3.webp", "comic4": "assets/comic4.webp", "comic5": "assets/comic5.webp", "comic6": "assets/comic6.webp", "comic7": "assets/comic7.webp", "comic8": "assets/comic8.webp", "comic9": "assets/comic9.webp", "cover0": "assets/cover0.webp", "cover1": "assets/cover1.webp", "fields": "assets/fields.webp", "fire0": "assets/fire0.webp", "fire2": "assets/fire2.webp", "gm1": "assets/gm1.webp", "gm7": "assets/gm7.webp", "lo1": "assets/lo1.webp", "lo2": "assets/lo2.webp", "lo3": "assets/lo3.webp", "lo4": "assets/lo4.webp", "lo5": "assets/lo5.webp", "lo6": "assets/lo6.webp", "lo7": "assets/lo7.webp", "lo8": "assets/lo8.webp", "loFlight": "assets/loFlight.webp", "lobotMini": "assets/lobotMini.webp", "logo": "assets/logo.webp", "machine": "assets/machine.webp", "mob": "assets/mob.webp", "neroMini": "assets/neroMini.webp", "rig0": "assets/rig0.webp", "rig1": "assets/rig1.webp", "rig2": "assets/rig2.webp", "rig3": "assets/rig3.webp", "rig4": "assets/rig4.webp", "snowMini": "assets/snowMini.webp", "st0": "assets/st0.webp", "st1": "assets/st1.webp", "st10": "assets/st10.webp", "st11": "assets/st11.webp", "st12": "assets/st12.webp", "st13": "assets/st13.webp", "st14": "assets/st14.webp", "st15": "assets/st15.webp", "st16": "assets/st16.webp", "st17": "assets/st17.webp", "st18": "assets/st18.webp", "st19": "assets/st19.webp", "st2": "assets/st2.webp", "st20": "assets/st20.webp", "st21": "assets/st21.webp", "st22": "assets/st22.webp", "st23": "assets/st23.webp", "st3": "assets/st3.webp", "st4": "assets/st4.webp", "st5": "assets/st5.webp", "st6": "assets/st6.webp", "st7": "assets/st7.webp", "st8": "assets/st8.webp", "st9": "assets/st9.webp", "stk0": "assets/stk0.webp", "stk1": "assets/stk1.webp", "stk10": "assets/stk10.webp", "stk11": "assets/stk11.webp", "stk12": "assets/stk12.webp", "stk13": "assets/stk13.webp", "stk14": "assets/stk14.webp", "stk15": "assets/stk15.webp", "stk16": "assets/stk16.webp", "stk17": "assets/stk17.webp", "stk18": "assets/stk18.webp", "stk19": "assets/stk19.webp", "stk2": "assets/stk2.webp", "stk3": "assets/stk3.webp", "stk4": "assets/stk4.webp", "stk5": "assets/stk5.webp", "stk6": "assets/stk6.webp", "stk7": "assets/stk7.webp", "stk8": "assets/stk8.webp", "stk9": "assets/stk9.webp", "vis0": "assets/vis0.webp", "vis1": "assets/vis1.webp", "wtg10": "assets/wtg10.webp", "wtg12": "assets/wtg12.webp", "wtg13": "assets/wtg13.webp", "wtg14": "assets/wtg14.webp", "wtg15": "assets/wtg15.webp", "wtg17": "assets/wtg17.webp", "wtg2": "assets/wtg2.webp", "wtg26": "assets/wtg26.webp", "wtg3": "assets/wtg3.webp", "wtg31": "assets/wtg31.webp", "wtg34": "assets/wtg34.webp", "wtg35": "assets/wtg35.webp", "wtg36": "assets/wtg36.webp", "wtg7": "assets/wtg7.webp", "wtg8": "assets/wtg8.webp", "wtg9": "assets/wtg9.webp"}, $=s=>document.querySelector(s), pic=(i,c='')=>'<img draggable="false" class="'+c+'" src="'+art[i]+'">',pause=ms=>new Promise(r=>setTimeout(r,ms))
 const colors=['#ff5773','#45caff','#ffcc43','#b480ff','#36edc1'],dark=['#a50f42','#0458ba','#db6b09','#5928ad','#008571']
-const shapes=['50,3 78,31 94,62 78,90 22,90 6,62 22,31','50,3 91,26 91,74 50,97 9,74 9,26','50,3 96,50 50,97 4,50','22,9 78,9 93,24 93,76 78,91 22,91 7,76 7,24','50,4 94,36 78,91 22,91 6,36']
-const icons=['M49 26 Q51 44 37 49 Q31 40 32 38 C16 75 50 84 65 68 Q81 54 62 36 L60 49Z','M46 20H54V43L74 31L78 39L58 50L78 61L74 69L54 57V80H46V57L26 69L22 61L42 50L22 39L26 31L46 43Z','M55 17L26 55H46L40 82L74 41H54Z','M65 27A26 26 0 1 0 74 62A23 23 0 0 1 65 27','M50 75L28 53C13 33 38 22 50 38C62 22 87 33 72 53Z']
-function gem(k){return '<svg viewBox="0 0 100 100"><polygon fill="'+dark[k]+'" stroke="'+colors[k]+'" stroke-width="3" points="'+shapes[k]+'"/><polygon fill="'+colors[k]+'" transform="translate(6 4) scale(.88)" points="'+shapes[k]+'"/><path fill="#fff" opacity=".24" d="M18 40L50 12L82 40L60 48L28 50Z"/><polygon fill="'+dark[k]+'" opacity=".52" transform="translate(15 15) scale(.7)" points="'+shapes[k]+'"/><path fill="white" opacity=".55" d="M20 39L48 10L79 32L49 25Z"/><path fill="#fff" d="'+icons[k]+'"/></svg>'}
+const shapes=[
+ 'M50 5Q56 5 63 14L91 56Q96 64 90 74L82 85Q78 92 68 92H32Q22 92 18 86L10 74Q4 63 10 55L39 12Q43 5 50 5Z',
+ 'M43 6Q50 2 57 6L86 23Q93 27 93 36V65Q93 73 86 78L57 94Q50 98 43 94L14 78Q7 74 7 65V35Q7 27 14 23Z',
+ 'M41 7Q50 0 59 7L93 41Q100 50 93 59L59 93Q50 100 41 93L7 59Q0 50 7 41Z',
+ 'M27 8H73Q80 8 84 13L92 24Q94 28 94 36V68Q94 75 89 80L80 89Q76 93 68 93H32Q24 93 20 89L11 80Q6 75 6 68V33Q6 26 10 21L17 13Q21 8 27 8Z',
+ 'M50 92C36 85 5 60 5 35C5 8 34 2 50 21C66 2 95 8 95 35C95 60 64 85 50 92Z'
+]
+const icons=['M49 26 Q51 44 37 49 Q31 40 32 38 C16 75 50 84 65 68 Q81 54 62 36 L60 49Z','M46 20H54V43L74 31L78 39L58 50L78 61L74 69L54 57V80H46V57L26 69L22 61L42 50L22 39L26 31L46 43Z','M55 17L26 55H46L40 82L74 41H54Z','M65 27A26 26 0 1 0 74 62A23 23 0 0 1 65 27','M50 73L28 51C13 31 38 20 50 36C62 20 87 31 72 51Z']
+function gemPaint(){
+ return '<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>'+colors.map((c,k)=>`<linearGradient id="paint${k}" x2="0" y2="1"><stop stop-color="white"/><stop offset=".22" stop-color="${c}"/><stop offset=".74" stop-color="${dark[k]}"/><stop offset="1" stop-color="${c}"/></linearGradient>`).join('')+'</defs></svg>'
+}
+const gemCache=colors.map((c,k)=>`<svg aria-hidden="true" viewBox="0 0 100 100"><path fill="${dark[k]}" stroke="${dark[k]}" stroke-width="4" d="${shapes[k]}"/><path d="${shapes[k]}" fill="url(#paint${k})" stroke="${c}" stroke-width="2.5" transform="translate(2 0) scale(.96)"/><path d="${shapes[k]}" fill="${c}" opacity=".62" transform="translate(10 8) scale(.8)"/><path d="${icons[k]}" fill="${dark[k]}" transform="translate(0 4)" opacity=".6"/><path d="${icons[k]}" fill="white" stroke="white" stroke-width="1.6" stroke-linejoin="round"/><path d="${shapes[k]}" fill="none" stroke="#fff" stroke-width="2.5" opacity=".4" transform="translate(7 5) scale(.86)"/><ellipse cx="${k===4?27:37}" cy="${k===4?23:25}" rx="9" ry="3.4" fill="#fff" opacity=".8" transform="rotate(-37 37 25)"/></svg>`)
+const gem=k=>gemCache[k]
 const names=['Mitria','Michio','Amber','Malvia','Lo','Snowball','Nero','Lo-Bot'],full=[54,52,50,47,55,58,57,56],mini=[11,10,9,60,'loFlight','snowMini','neroMini','lobotMini'],color=[2,1,0,3,0,1,3,2],skills=['Magitech light blast','Delay the next attack by 2 turns','A piercing fire strike','Restore 20% HP','Restore 35% HP','Delay the next attack by 2 turns','A blazing explosion','Restore 25% HP'],power=[4,2,5,3,1,2,5,2]
+// Portrait skinning. Anchors and weight masks are in source UV units.
+// A joint is [pivotX, pivotY, centreX, centreY, radiusX, radiusY, swing].
+// The two sides have independent parents and motion phases for cloth follow-through.
+const portraitRig=(()=>{
+ const V=`
+ attribute vec2 uv;
+ attribute vec4 weights;
+ attribute vec4 fringe;
+ uniform vec4 neck, armL, armR, hemL, hemR, eyes;
+ uniform vec4 motion, swing;
+ uniform vec4 extra;
+ uniform float aspect;
+ varying vec2 tex;
+ vec2 rotateAt(vec2 p,vec2 pin,float a){
+   vec2 v=(p-pin)*vec2(aspect,1.);
+   float c=cos(a),s=sin(a);
+   return (mat2(c,s,-s,c)*v-v)/vec2(aspect,1.);
+ }
+ void main(){
+   tex=uv;
+   vec2 p=uv;
+   // Torso rises from the waist. The boot contact points stay fixed.
+   p.y-=weights.x*motion.x;
+   p.x+=weights.x*motion.y;
+   p+=weights.y*rotateAt(uv,neck.xy,motion.z);
+   p+=weights.z*rotateAt(uv,armL.xy,swing.x);
+   p+=weights.w*rotateAt(uv,armR.xy,swing.y);
+   p+=fringe.x*rotateAt(uv,hemL.xy,swing.z);
+   p+=fringe.y*rotateAt(uv,hemR.xy,extra.x);
+   p.x+=fringe.z*extra.y;
+   // Both lids close around the local eye axis, including tilted poses.
+   float eyeLine=mix(eyes.y,eyes.w,clamp((uv.x-eyes.x)/max(.001,eyes.z-eyes.x),0.,1.));
+   p.y-=(uv.y-eyeLine)*fringe.w*motion.w;
+   float depth=weights.y*extra.z;
+   p.x+=(uv.x-neck.x)*depth;
+   gl_Position=vec4((p-vec2(.5))*vec2(1.84,-1.84),0.,1.);
+ }`
+ const F=`precision mediump float;uniform sampler2D portrait;varying vec2 tex;
+ void main(){gl_FragColor=texture2D(portrait,tex);}`
+ const poses={
+ // neck, eyes, left arm, right arm, left fabric, right fabric
+ rig0:[[.41,.208],[.352,.156,.437,.146],[.21,.33,.12,.225,.128,.12,1],[.55,.31,.655,.45,.127,.133,.42],[.25,.52,.095,.81,.20,.34,.74],[.57,.48,.805,.81,.26,.36,1]],
+ rig1:[[.46,.19],[.398,.119,.483,.123],[.256,.334,.12,.238,.16,.14,1],[.68,.226,.815,.18,.195,.084,1.48],[.37,.4,.31,.50,.16,.092,.65],[.697,.35,.723,.526,.13,.124,.45]],
+ rig2:[[.435,.199],[.363,.148,.468,.14],[.28,.28,.153,.435,.177,.147,.54],[.60,.26,.741,.336,.135,.108,.45],[.30,.19,.137,.302,.20,.091,1.15],[.59,.18,.828,.302,.233,.095,1.3]],
+ rig3:[[.50,.188],null,[.365,.32,.328,.457,.09,.12,.44],[.694,.284,.77,.203,.106,.108,.88],[.36,.20,.142,.484,.24,.42,1.04],[.63,.201,.859,.513,.235,.43,1.1]],
+ rig4:[[.476,.214],[.399,.172,.486,.16],[.331,.251,.164,.331,.188,.115,.5],[.756,.266,.736,.168,.145,.1,.55],[.32,.425,.1,.724,.19,.34,.9],[.556,.472,.824,.763,.258,.347,1]],
+ 11:[[.49,.57],[.371,.495,.64,.445]],10:[[.459,.569],[.36,.45,.648,.486]],9:[[.438,.553],[.29,.472,.511,.439]],60:[[.531,.622],null]
+ }
+ const birds={48:[.38,.55,.435,.692],loFlight:[.44,.568,.547,.68],snowMini:[.48,.54,.34,.465],neroMini:[.503,.53,.35,.488],lobotMini:[.49,.55,.33,.49]}
+ const pool=[]
+ let response=-10,aim=0
+ const pin=(x,y)=>[x,y,x,y,.01,.01,0]
+ const clamp=x=>Math.min(1,Math.max(0,x))
+ const fall=x=>{let u=clamp(x);return u*u*(3-2*u)}
+ function rig(id){
+   const isBird=!!birds[id],isSmall=Number(id)>0&&!isBird
+   const [neck,eyes]=poses[id]||[birds[id],null]
+   let [x,y]=neck
+   if(isBird)return {isBird,neck,eyes,L:[.292,y,.143,y,.214,.315,1],R:[.70,y,.883,y,.231,.345,-1],A:[.55,.71,.57,.92,.34,.22,.97],B:pin(.5,.5)}
+   if(isSmall)return {isSmall,neck,eyes,L:[.33,.625,.177,.676,.18,.116,1],R:[.648,.60,.839,.626,.154,.117,-.88],A:[.39,.58,.134,.644,.19,.204,.72],B:[.668,.55,.874,.664,.177,.207,.8]}
+   const [,,L,R,A,B]=poses[id]
+   return {neck,eyes,L,R,A,B}
+ }
+ function mesh(p){
+   const nx=64,ny=p.isBird?60:p.isSmall?90:158
+   const data=new Float32Array((nx+1)*(ny+1)*10),index=new Uint16Array(nx*ny*6)
+   let k=0,q=0
+   for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
+     const x=i/nx,y=j/ny
+     const zone=([,,cx,cy,rx,ry])=>fall((1-Math.hypot((x-cx)/rx,(y-cy)/ry)) *1.82)
+     const [px,py]=p.neck, [x1,y1,x2,y2]=p.eyes||[0,0,0,0]
+     const spine=p.isBird?.7:fall((p.isSmall?.93-y:.65-y)/.42)
+     const head=fall((py+.04-y)/.092)*fall(((p.isSmall?.62:p.isBird?.48:.253)-Math.abs(x-px))/.105)
+     const hair=fall((py-y)/py)*fall((Math.abs(x-px)-.062)/.21)
+     const eye=p.eyes?Math.max(zone([0,0,x1,y1,p.isSmall?.131:.054,p.isSmall?.079:.032]),zone([0,0,x2,y2,p.isSmall?.13:.056,p.isSmall?.08:.032])):0
+     data.set([x,y,spine,head,zone(p.L),zone(p.R),zone(p.A),zone(p.B),hair,eye],k);k+=10
+     if(i<nx&&j<ny){let a=j*(nx+1)+i,b=a+nx+1;index.set([a,b,a+1,b,b+1,a+1],q);q+=6}
+   }
+   return {data,index}
+ }
+ function surface(){
+   const canvas=document.createElement('canvas')
+   const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power'})
+   if(!gl)return null
+   const program=gl.createProgram()
+   for(const [kind,src] of [[gl.VERTEX_SHADER,V],[gl.FRAGMENT_SHADER,F]]){
+     let shader=gl.createShader(kind);gl.shaderSource(shader,src);gl.compileShader(shader)
+     if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
+     gl.attachShader(program,shader);gl.deleteShader(shader)
+   }
+   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+   gl.useProgram(program)
+   const loc={}
+   const uniform=(n,...args)=>gl.uniform4f(loc[n]??=gl.getUniformLocation(program,n),args[0]||0,args[1]||0,args[2]||0,args[3]||0)
+   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
+   for(let [name,size,offset] of [['uv',2,0],['weights',4,8],['fringe',4,24]]){
+     let a=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,size,gl.FLOAT,false,40,offset)
+   }
+   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
+   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)
+   for(let n of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,n,gl.CLAMP_TO_EDGE)
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+   const state={canvas,gl,uniform,program}
+   pool.push(state)
+   return state
+ }
+ function mount(img){
+   if(!img.isConnected||!img.naturalWidth||!s.fx||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+   let id=img.dataset.pose, p=rig(id)
+   let target=pool.find(t=>!t.canvas.isConnected&&!t.gl.isContextLost())||surface()
+   if(!target)return
+   const {gl,canvas,uniform,program}=target
+   const {data,index}=mesh(p),aspect=img.naturalWidth/img.naturalHeight
+   canvas.height=Math.min(img.naturalHeight,1450);canvas.width=Math.round(canvas.height*aspect)
+   gl.viewport(0,0,canvas.width,canvas.height)
+   gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,index,gl.STATIC_DRAW)
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
+   gl.uniform1f(gl.getUniformLocation(program,'aspect'),aspect)
+   uniform('neck',...p.neck);uniform('eyes',...(p.eyes||[]))
+   for(let [k,v] of Object.entries({armL:p.L,armR:p.R,hemL:p.A,hemR:p.B}))uniform(k,...v)
+   canvas.className=img.className+' skinned'
+   canvas.setAttribute('aria-hidden','true')
+   const stamp=target.stamp=Symbol(),seed=id.charCodeAt(id.length-1)*.56
+   let last=-90,yaw=0,speed=0
+   function frame(ms){
+     if(target.stamp!==stamp||!canvas.isConnected)return
+     if(!s.fx||gl.isContextLost()){canvas.replaceWith(img);return}
+     requestAnimationFrame(frame)
+     if(ms-last<32||document.hidden)return
+     let dt=Math.min((ms-last)/1000,.06);last=ms
+     const t=ms*.001+seed,d=ms*.001-response
+     const wave=d<1.2?Math.sin(Math.PI*d/1.2):0
+     const breathe=Math.sin(t*1.96),sw=Math.sin(t*1.51+.6)
+     // A damped neck spring follows the player, then returns to the resting angle.
+     speed+=((aim*wave-yaw)*73-12*speed)*dt;yaw+=speed*dt
+     let blink=Math.max(0,1-Math.abs((t%4.7)-2.1)/.115)
+     const flap=p.isBird?.14*Math.sin(t*5.9)+.16*wave*Math.sin(t*15):.034*sw
+     uniform('motion',.006*breathe+.007*wave,.011*sw+.009*yaw,.033*Math.sin(t*1.41)+.078*yaw,.82*blink)
+     uniform('swing',p.L[6]*(flap+wave*.17*Math.sin(d*15)),p.R[6]*(flap+.022*breathe),p.A[6]*.042*Math.sin(t*1.89-.8),p.B[6]*.044*Math.sin(t*1.89-1.6))
+     uniform('extra',p.B[6]*.039*Math.sin(t*1.89-1.6),.014*Math.sin(2.6*t),.013*breathe+.03*wave,0)
+     gl.clear(gl.COLOR_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,index.length,gl.UNSIGNED_SHORT,0)
+   }
+   img.replaceWith(canvas);frame(performance.now())
+ }
+ function mountAll(root){
+   if(!root.querySelectorAll||!s.fx)return
+   for(const img of root.querySelectorAll('img[data-pose]')){
+     const attach=()=>{try{mount(img)}catch(e){console.warn('Portrait fallback',e.message)}}
+     if(img.complete)attach();else img.addEventListener('load',attach,{once:true})
+   }
+ }
+ function picture(id,c){return (poses[id]||birds[id])?pic(id,c).replace('<img ','<img data-pose="'+id+'" '):pic(id,c)}
+ function react(x=.66){response=performance.now()*.001;aim=x<.5?-1:1}
+ return {picture,mountAll,react}
+})()
+
+
+// Each chapter cycles through a different board challenge before its boss.
+let objective=0,seals=[]
+const chapterStep=()=> (s.stage-1)%5
+function prepareStage(){
+ objective=0;seals=[]
+ if(chapterStep()===1)energy[0]=8
+ if(chapterStep()===2)seals=zone()%2?[10,22,26]:[8,12,31]
+}
+function bonusTarget(){return [1,1,3,6,2][chapterStep()]}
+function objectiveProgress(){return boss()?2-ward:chapterStep()===2?3-seals.length:Math.min(bonusTarget(),objective)}
+function goalName(){return ['Make a 2-chain','Cast a skill','Clear seals','Match '+elements[weak()],'Break wards'][chapterStep()]}
+function missionText(){
+ return ['Make two matches in one move. Cascades count.',
+ 'Your first hero starts charged. Tap CAST to use their skill.',
+ 'Match on or next to the gold seals to break them.',
+ 'Collect six '+elements[weak()]+' crystals by matching or blasting them.',
+ 'Use the weakness or a two-chain combo to break both wards.'][chapterStep()]
+}
+function impactWave(a){
+ const hit=new Set(a),bursts=[]
+ // Detect actual straight runs. Two separate triples never count as a six.
+ for(let i of a)for(let step of [1,7]){
+   const same=j=>j>=0&&j<42&&(step===7||Math.floor(j/7)===Math.floor(i/7))&&board[j]===board[i]
+   if(same(i-step))continue
+   let count=1
+   while(same(i+count*step))count++
+   if(count<4)continue
+   let targets=Array.from({length:42},(_,k)=>k).filter(k=>count>=5?board[k]===board[i]:step===1?Math.floor(k/7)===Math.floor(i/7):k%7===i%7)
+   for(let k of targets)hit.add(k)
+   bursts.push({kind:count>=5?'Prism':'Beam',targets})
+ }
+ return {cells:[...hit],bursts}
+}
+function resolveCrystals(a,chain){
+ const {cells,bursts}=impactWave(a)
+ if(chapterStep()===0&&chain>=2)objective=1
+ if(chapterStep()===2)seals=seals.filter(i=>!cells.some(j=>i===j||adj(i,j)))
+ if(chapterStep()===3)objective+=cells.filter(x=>board[x]===weak()).length
+ for(let {kind,targets} of bursts){
+   track('power_match',{kind});tone(490,.28,'triangle',0,.07,1480)
+   for(let x of targets)animateEl($('#grid').children[x],[{boxShadow:'inset 0 0 30px white',filter:'brightness(2)'},{boxShadow:'none'}],240)
+ }
+ return {cells,label:bursts[0]?.kind}
+}
+function missionRibbon(){
+ const p=objectiveProgress(),n=bonusTarget()
+ return '<div class="objective'+(p>=n?' won':'')+'">'+ico('events')+'<span>'+goalName()+' · '+p+'/'+n+'</span></div>'
+}
+function notifyCharge(previous){
+ if(auto||foe<=0||s.stats.skill_used)return
+ if(energy.some((n,i)=>n===8&&previous[i]!==8))toast('Skill ready! Tap CAST for a free attack.')
+}
+
+
 const gallery={"12": ["Lore"], "14": ["Lore"], "24": ["Lore"], "25": ["Lore"], "28": ["Lore"], "29": ["Lore"], "30": ["Lore"], "35": ["Lore"], "37": ["Lore"], "38": ["Lore"], "39": ["Lore"], "42": ["Lore"], "act0": ["Mitria"], "act1": ["Mitria"], "act2": ["Mitria"], "act3": ["Mitria"], "st0": ["Sticker"], "st1": ["Sticker"], "st2": ["Sticker"], "st3": ["Sticker"], "st4": ["Sticker"], "st5": ["Sticker"], "st6": ["Sticker"], "st7": ["Sticker"], "st8": ["Sticker"], "st9": ["Sticker"], "st10": ["Sticker"], "st11": ["Sticker"], "st12": ["Sticker"], "st13": ["Sticker"], "st14": ["Sticker"], "st15": ["Sticker"], "st16": ["Sticker"], "st17": ["Sticker"], "st18": ["Sticker"], "st19": ["Sticker"], "st20": ["Sticker"], "st21": ["Sticker"], "st22": ["Sticker"], "st23": ["Sticker"], "stk0": ["Sticker"], "stk1": ["Sticker"], "stk2": ["Sticker"], "stk3": ["Sticker"], "stk4": ["Sticker"], "stk5": ["Sticker"], "stk6": ["Sticker"], "stk7": ["Sticker"], "stk8": ["Sticker"], "stk9": ["Sticker"], "stk10": ["Sticker"], "stk11": ["Sticker"], "stk12": ["Sticker"], "stk13": ["Sticker"], "stk14": ["Sticker"], "stk15": ["Sticker"], "stk16": ["Sticker"], "stk17": ["Sticker"], "stk18": ["Sticker"], "stk19": ["Sticker"], "ch0": ["Chibi"], "ch1": ["Chibi"], "ch2": ["Chibi"], "ch3": ["Chibi"], "ch4": ["Chibi"], "ch5": ["Chibi"], "ch6": ["Chibi"], "ch7": ["Chibi"], "ch8": ["Chibi"], "ch9": ["Chibi"], "ch10": ["Chibi"], "ch11": ["Chibi"], "chp0": ["Chibi"], "chp1": ["Chibi"], "chp2": ["Chibi"], "chp3": ["Chibi"], "chp4": ["Chibi"], "chp5": ["Chibi"], "chp6": ["Chibi"], "chp7": ["Chibi"], "chp8": ["Chibi"], "chp9": ["Chibi"], "chp10": ["Chibi"], "chp11": ["Chibi"], "blue0": ["Lo"], "blue1": ["Lo"], "blue2": ["Lo"], "blue3": ["Lo"], "comic0": ["Prelude"], "comic1": ["Prelude"], "comic2": ["Prelude"], "comic3": ["Prelude"], "comic4": ["Prelude"], "comic5": ["Prelude"], "comic6": ["Prelude"], "comic7": ["Prelude"], "comic8": ["Prelude"], "comic9": ["Prelude"], "comic10": ["Prelude"], "comic11": ["Prelude"], "comic12": ["Prelude"], "comic13": ["Prelude"], "comic14": ["Prelude"], "comic15": ["Prelude"], "comic16": ["Prelude"], "comic17": ["Prelude"], "cover0": ["Prelude"], "cover1": ["Prelude"], "bird10": ["Mittamita"], "bird11": ["Mittamita"], "bird4": ["Mittamita"], "bird5": ["Mittamita"], "bird6": ["Mittamita"], "bird7": ["Mittamita"], "bird8": ["Mittamita"], "bird9": ["Mittamita"], "fire0": ["Mittamita"], "fire2": ["Mittamita"], "gm1": ["Mittamita"], "gm7": ["Mittamita"], "lo1": ["Lo"], "lo2": ["Lo"], "lo3": ["Lo"], "lo4": ["Lo"], "lo5": ["Lo"], "lo6": ["Lo"], "lo7": ["Lo"], "lo8": ["Lo"], "logo": ["Logo"], "vis0": ["Mittamita"], "vis1": ["Mittamita"], "wtg10": ["Way to Gods"], "wtg12": ["Way to Gods"], "wtg13": ["Way to Gods"], "wtg14": ["Way to Gods"], "wtg15": ["Way to Gods"], "wtg17": ["Way to Gods"], "wtg2": ["Way to Gods"], "wtg26": ["Way to Gods"], "wtg3": ["Way to Gods"], "wtg31": ["Way to Gods"], "wtg34": ["Way to Gods"], "wtg35": ["Way to Gods"], "wtg36": ["Way to Gods"], "wtg7": ["Way to Gods"], "wtg8": ["Way to Gods"], "wtg9": ["Way to Gods"]}, config={"posthogKey": "", "posthogHost": "", "googleClientId": ""}
 let audioCtx,turns=0,started=0,attempt=0,activeFilter='all',page=0
 const cardPool=[...new Set(['ch10','bird5','wtg2','14','bird9','wtg3','ch6','fire0','ch1','bird4','wtg17','bird11','ch11','wtg14','blue3',...Object.keys(gallery).filter(id=>!['Logo','Sticker','Prelude'].includes(gallery[id][0])&&!id.startsWith('lo')),...['16','17','18','19','20','21','22','23','26','27','55','56','57','58']])].filter(id=>art[id])
@@ -334,12 +606,15 @@ function readSave(value){
 }
 function checkpoint(){
  if(!busy&&hp&&foe&&board.length===42){
- s.progress={stage:s.stage,board:board.slice(),energy:energy.slice(),hp,foe,timer,ward,turns,elapsed:Math.max(0,Date.now()-started)};persist()
+ s.progress={stage:s.stage,board:board.slice(),energy:energy.slice(),hp,foe,timer,ward,objective,seals:seals.slice(),turns,elapsed:Math.max(0,Date.now()-started)};persist()
  }
 }
 function resume(){
  let p=s.progress;init()
- if(p){if(boss()&&[0,1,2].includes(p.ward))ward=p.ward;board=p.board;hp=Math.min(maxhp,p.hp);foe=Math.min(cap,p.foe);timer=p.timer;energy=p.energy;turns=p.turns;started=Date.now()-p.elapsed;if(matches().length||!best())fresh();draw();renderBattle();checkpoint()}
+ if(p){
+ if(Number.isInteger(p.objective)&&p.objective>=0&&p.objective<=1e7)objective=p.objective
+ if(Array.isArray(p.seals)&&p.seals.length<=3&&p.seals.every(i=>seals.includes(i)))seals=[...new Set(p.seals)]
+ if(boss()&&[0,1,2].includes(p.ward))ward=p.ward;board=p.board;hp=Math.min(maxhp,p.hp);foe=Math.min(cap,p.foe);timer=p.timer;energy=p.energy;turns=p.turns;if(!turns&&p.objective===undefined&&chapterStep()===1)energy[0]=8;started=Date.now()-p.elapsed;if(matches().length||!best())fresh();draw();renderBattle();checkpoint()}
 }
 function downloadJSON(value,name){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value)],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
@@ -428,16 +703,16 @@ function scene(id,html){
  stopAuto();closeBox();view=id;drag=null
  $('#battle').hidden=id!=='battle'
  const page=$('#page');page.hidden=id==='battle';page.className=id;page.innerHTML=html;page.scrollTop=0
- document.body.dataset.view=id
+ document.body.dataset.view=id;portraitRig.mountAll(page)
  document.body.classList.toggle('low',!s.fx)
 }
 const menuBtn=(icon,label,call,alt=false)=>`<button class="action ${alt?'light':''}" onclick="${call}">${ico(icon)}<span>${label}</span>${ico('next')}</button>`
 function topbar(label,back='hub()'){
  return `<div class="topbar"><button class="back" aria-label="Back" onclick="${back}">${ico('back')}</button><div class="sectiontitle">${label}</div><div class="money">${resources()}</div><button class="round" aria-label="Team Hub" onclick="hub()">${ico('home')}</button></div>`
 }
-function portrait(n,c=''){return pic(s.style[n]?mini[n]:full[n],'figure '+c+(n>=4||s.style[n]?' compact':''))}
+function portrait(n,c=''){return portraitRig.picture(s.style[n]?mini[n]:n<4?'rig'+n:full[n],'figure '+c+(n>=4||s.style[n]?' compact':''))}
 function intro(){
- scene('home',`<div class="titleHero">${pic('act3')}${pic(48,'fly')}</div><div class="titleMenu">${pic('logo','titleLogo')}<div class="eyebrow">CHAOS DIMENSION</div><div class="titleActions">${menuBtn('play','New Game','newGame()',anySave())}${menuBtn('load','Load Game','slots(false)',!anySave())}${menuBtn('settings','Settings','settings()',true)}</div></div><div class="corner">MITTARIA &nbsp; / &nbsp; TEAM PLAYTEST</div><div class="corner right">VER. 0.3</div>`)
+ scene('home',`<div class="titleHero">${portraitRig.picture('rig4','coverHero')}${portraitRig.picture(48,'fly')}</div><div class="titleMenu">${pic('logo','titleLogo')}<div class="eyebrow">CHAOS DIMENSION</div><div class="titleActions">${menuBtn('play','New Game','newGame()',anySave())}${menuBtn('load','Load Game','slots(false)',!anySave())}${menuBtn('settings','Settings','settings()',true)}</div></div><div class="corner">MITTARIA &nbsp; / &nbsp; TEAM PLAYTEST</div><div class="corner right">VER. 0.4</div>`)
 }
 function anySave(){return [0,1,2].some(i=>getSlot(i))}
 function slotOccupied(i){try{return localStorage.getItem(fileKey(i))!=null}catch{return false}}
@@ -461,15 +736,15 @@ function slots(create){
 function prologue(i){
  const lines=[['The Falling',25,'Mitria','Lo! Hold on to me!','A tear splits the sky above Mittaria. The Dark Empress reaches through, and the two friends fall.'],['Falling Land',18,'Mitria','Even the smallest spark… Why won’t it come?','Snow settles on her hands. In the Chaos Dimension, her magic has gone silent.'],['An unexpected ally',20,'Michio','Try this. Match three crystals and my Magitech will do the rest.','An inventor in the snow offers her a way forward.']]
  const [t,a,n,q,d]=lines[i]
- scene('prologue',`<div class="cinema" style="background-image:url(${art[a]})"></div><button class="skip" onclick="hub()">Skip ${ico('next')}</button><div class="dialog"><small>PROLOGUE　/　0${i+1}</small><h1>${t}</h1><p>${d}</p><b>${n}</b><p>“${q}”</p>${menuBtn('play',i===2?'Team Hub':'Continue',i===2?'hub()':'prologue('+(i+1)+')')}</div>`)
+ scene('prologue',`<div class="cinema" style="background-image:url(${art[a]})"></div><div class="storyHero">${portrait(i===2?1:0)}</div><button class="skip" onclick="hub()">Skip ${ico('next')}</button><div class="dialog"><small>PROLOGUE　/　0${i+1}</small><h1>${t}</h1><p>${d}</p><b>${n}</b><p>“${q}”</p>${menuBtn('play',i===2?'Team Hub':'Continue',i===2?'hub()':'prologue('+(i+1)+')')}</div>`)
 }
 const rank=()=>1+Math.floor((s.stage-1)/3)
-function badge(icon,label,fn,dot=false){return `<button class="badge ${icon}" onclick="${fn}"><i>${ico(icon)}${dot?'<u></u>':''}</i><span>${label}</span></button>`}
+function badge(icon,label,fn,dot=false){return `<button class="badge ${icon==='cards'?'archiveIcon':icon}" onclick="${fn}"><i>${ico(icon)}${dot?'<u></u>':''}</i><span>${label}</span></button>`}
 function hub(){
  const n=s.lead
- scene('hub',`<button class="stand" aria-label="Talk to ${names[n]}" onclick="chat()">${portrait(n)}${n===0?pic(48,'fly'):''}</button>
+ scene('hub',`<button class="stand" aria-label="Talk to ${names[n]}" onclick="chat(event)">${portrait(n)}${n===0?portraitRig.picture(48,'fly'):''}</button>
  <div class="hubTop"><button class="account" onclick="profile()">${pic(mini[n])}<span><b>${s.alias}</b><small>LV. ${pad(rank())}</small></span></button><button class="money" aria-label="Currencies and shop" onclick="shop()">${resources()}</button><button class="round" aria-label="Settings" onclick="settings()">${ico('settings')}</button></div>
- <button class="mission" onclick="profile()"><small>JOURNEY　/　${pad(zone()+1)}</small><b>${places[zone()]}</b><span>${s.stage-1} stages cleared ${ico('next')}</span><i style="--fill:${((s.stage-1)%5)*20}%"></i></button>
+ <button class="mission" onclick="stageMap()"><small>JOURNEY　/　${pad(zone()+1)}</small><b>${places[zone()]}</b><span>${(s.stage-1)%5} / 5 cleared ${ico('next')}</span><i style="--fill:${((s.stage-1)%5)*20}%"></i></button>
  <button class="feature" onclick="summon()" style="background-image:linear-gradient(80deg,#20164ae0,transparent 85%),url(${art[26]})"><small>STANDARD POOL</small><b>Mirror Echoes</b><span>Summon ${ico('next')}</span></button>
  <div class="rail left">${badge('daily','Daily Login','daily()',s.login!==nowDay())}${badge('events','Event','eventHall()',eventReady())}${badge('quest','Quests','profile()',goals().some(g=>g[2]&&!s.claims.includes(g[0])))}</div>
  <div class="rail right">${badge('story','Story','lore()')}${badge('cards','Archive','extra()')}${badge('hat','Style','detail('+n+',0)')}</div>
@@ -480,15 +755,16 @@ function hub(){
  <div class="dock">${badge('team','Team','team()')}${badge('shop','Shop','shop()')}${badge('home','Hub','hub()')}${badge('summon','Summon','summon()',s.tickets>0)}${badge('profile','Profile','profile()')}</div>`)
 }
 function rotateLead(d){do{s.lead=(s.lead+d+8)%8}while(!s.lv[s.lead]);save();hub()}
-function chat(){
+function chat(e){
+ portraitRig.react((e?.clientX||0)/window.innerWidth);tone(660,.24,'sine',.04,.038,1020)
  const lines=['Let’s find a way back together.','Every crystal has its own frequency.','My future is mine to choose.','Even shadows remember the light.','Chirp! Ready for takeoff?','The snow is singing again.','I can light the way!','Signal restored. Ready to travel.']
  $('#chat').innerHTML='<b>'+names[s.lead]+'</b><br>'+lines[s.lead];clearTimeout(fadeTimer);fadeTimer=setTimeout(()=>{if($('#chat'))$('#chat').innerHTML=''},3000)
 }
 function stageMap(){
  const z=zone(),start=s.stage-(s.stage-1)%5
  scene('map',`${topbar('Stage')}<div class="split"><div class="showcase"><div class="field" style="--bgx:${z%2*100}%;--bgy:${Math.floor(z/2)*100}%"></div>${monster()}<div class="caption"><small>${boss()?'BOSS':'ENEMY'}　/　${elements[counters[weak()]]}</small><h1>${enemyName()}</h1></div></div><div class="panel"><small>CHAPTER ${pad(Math.floor((s.stage-1)/5)+1)}</small><h1>${places[z]}</h1><div class="nodes">${Array.from({length:5},(_,i)=>`<span class="${start+i===s.stage?'current':start+i<s.stage?'done':''}">${i===4?ico('medal'):pad(start+i)}</span>`).join('')}</div>
- <div class="info">${gem(weak())}<span>Weakness · ${elements[weak()]}<br><small>${boss()?'×1.60':'×1.35'} DAMAGE</small></span>${ward?'<span class="wardNote">Break '+ward+' ward layers with '+elements[weak()]+' or 2-chain combos.</span>':''}</div>
- <small>DEPLOYED TEAM</small>${lineup()}<div class="payout">${cash('coin',stageGold())}${cash('crystal',boss()?150:35)}<span>+${xpGain()} EXP</span></div>
+ <div class="info">${gem(weak())}<span>Weakness · ${elements[weak()]}<br><small>${boss()?'×1.60':'×1.35'} DAMAGE</small></span></div>
+ <div class="goalRow">${missionRibbon()}<b>+10 stars</b></div>${lineup()}<div class="payout">${cash('coin',stageGold())}${cash('crystal',boss()?150:35)}<span>+${xpGain()} EXP</span></div>
  ${menuBtn('battle',(turns?'Resume':'Start')+' Stage '+s.stage,'battle()')}${menuBtn('team','Team Settings','team()',true)}</div></div>`)
 }
 
@@ -597,7 +873,7 @@ async function roll(count){
  rolling=true;$('#page').inert=true;$('#page').classList.add('spinning')
  for(let i=0;i<13;i++)tone(230+i*58,.19,'triangle',.085*i,.045)
  await pause(s.fx?1460:140);rolling=false;$('#page').inert=false;summon();music(3)
- modal(count===1?names[results[0].n]:'Summon Results',(count===1?pic(full[results[0].n],'full'):'')+`<div class="pulls ${count===1?'single':''}">`+results.map(({n,dup},i)=>`<button style="animation-delay:${i*60}ms" onclick="detail(${n})">${count>1?pic(mini[n]):''}<b>${names[n]}</b><small>${dup?'Lv. '+(dup+1):'NEW'}</small></button>`).join('')+'</div>'+btn('Continue','closeBox()'),'closeBox()','ECHO　 /　 '+s.pull+' ROLLS')
+ modal(count===1?names[results[0].n]:'Summon Results',(count===1?pic(full[results[0].n],'full'):'')+`<div class="pulls ${count===1?'single':''}">`+results.map(({n,dup},i)=>`<button style="animation-delay:${i*60}ms" onclick="detail(${n})">${count>1?pic(mini[n]):''}<b>${names[n]}</b><small>${dup?'Lv. '+(dup+1):'NEW'}</small></button>`).join('')+'</div>'+btn('Continue','closeBox()'),'closeBox()','ECHO　 /　 '+s.pull+(s.pull===1?' ROLL':' ROLLS'))
 }
 
 
@@ -611,13 +887,14 @@ function battle(){
  $('#party').innerHTML=monster()
  $('#place').textContent=places[z]+'  /  '+pad(s.stage)
  weather();renderBattle();draw();track('battle_entered')
+ if(!turns&&!ward&&s.tutorial&&s.stage>1&&s.stage<5)toast(missionText())
  if(ward&&!turns){
  modal('Prism Ward','<p>'+enemyName()+' is shielded. Break both layers to finish the boss.</p><p>Match '+elements[weak()]+', cast a '+elements[weak()]+' skill, or reach a two-chain combo. Shattering the ward delays the next attack.</p>'+btn('Fight','closeBox()'),'closeBox()','BOSS　 /　 '+pad(s.stage))
  }else if(!s.tutorial){s.tutorial=true;save();modal('First contact',talk('chp5','Michio','Swap adjacent crystals to match three in a line. Try the highlighted pair.')+`<p>${elements[weak()]} hits the enemy’s weakness. Match hearts to heal. Charge a teammate with eight matching crystals, then tap their portrait.</p>`+btn('Start battle','closeBox();hint()'),'closeBox()','FIELD GUIDE')}
 }
 function renderBattle(){
  $('#party').classList.toggle('shield',!!ward)
- $('#enemy').innerHTML=`<div class="row"><b>${enemyName()}</b><span>Attack in ${timer}</span></div><div class="gauge"><i style="width:${foe/cap*100}%"></i></div><div class="row"><span class="weak">${gem(weak())} ${ward?"Ward ×"+ward+" · ":"Weak · "}${elements[weak()]}</span><span>${foe} / ${cap}</span></div>`
+ $('#enemy').innerHTML=`<div class="row"><b>${enemyName()}</b><span>Attack in ${timer}</span></div><div class="gauge"><i style="width:${foe/cap*100}%"></i></div><div class="row"><span class="weak">${gem(weak())} ${ward?"Ward ×"+ward+" · ":"Weak · "}${elements[weak()]}</span>${missionRibbon()}<span>${foe} / ${cap}</span></div>`
  $('#life').innerHTML=`<b>HP</b><div class="gauge"><i style="width:${hp/maxhp*100}%"></i></div><b>${hp} / ${maxhp}</b>`
  $('#skills').innerHTML=s.team.map((n,i)=>`<button aria-label="${names[n]} · ${spell(n)} · ${energy[i]} of 8" style="--c:${colors[color[n]]}" class="${energy[i]>=8?'ready':''}" onclick="cast(${i})">${pic(n<4?full[n]:mini[n])}${gem(color[n])}<span>${energy[i]>=8?'CAST':names[n]+' '+energy[i]+'/8'}</span><i style="width:${energy[i]*12.5}%"></i></button>`).join('')
 }
@@ -628,9 +905,11 @@ function cutin(n){
  el.className='cut';el.style.setProperty('--color',colors[color[n]])
  el.innerHTML=`<i></i>${portrait(n)}<div><small>${elements[color[n]]}　/　${names[n]}</small><h1>${spell(n)}</h1></div>`
  fx(el,[{opacity:0},{opacity:1,offset:.13},{opacity:1,offset:.76},{opacity:0}],1080)
+ portraitRig.mountAll(el);portraitRig.react(.25)
  tone(90,.56,'triangle',0,.13,1120);music(2)
 }
 function victory(){
+ const won=objectiveProgress()>=bonusTarget(),goal=goalName();if(won){s.stars+=10;track('stage_bonus')}
  const old=s.stage,g=stageGold(),xp=xpGain(),c=boss()?150:35,card=reward(),talking=dialogues[old],b=boss(),count=turns
  track('stage_cleared',{turns,boss:b,elapsed:Math.round((Date.now()-started)/1000),remaining_hp:Math.round(hp/maxhp*100)})
  let leveled=s.team.filter(n=>{let l=s.lv[n];addXP(n,xp);return s.lv[n]>l})
@@ -638,10 +917,10 @@ function victory(){
  s.stage++;init();music(b?3:1)
  if(auto&&!boss()&&!talking){battle();toggle(true);toast('Stage '+old+' clear · +'+xp+' EXP');return}
  hub()
- modal(b?'Boss Cleared':'Stage Clear',`<div class="payout">${cash('coin',g)}${cash('crystal',c)}<b>+${xp} EXP</b></div>`+(leveled.length?`<p>Level up · ${leveled.map(n=>names[n]).join(' / ')}</p>`:'')+
+ modal(b?'Boss Cleared':'Stage Clear',`<div class="payout">${cash('coin',g)}${cash('crystal',c)}<b>+${xp} EXP</b></div><div class="goalRow">${goal} ${won?cash('events',10):'<span>Bonus missed</span>'}</div>`+(leveled.length?`<p>Level up · ${leveled.map(n=>names[n]).join(' / ')}</p>`:'')+
  (talking?talk(...talking):'')+(old===5?'<p>Snowball joined the roster!</p>':'')+
  (card?`<button class="slot" onclick="cardDetail('${card}')">${pic(card)}<span><small>NEW MEMORY</small><b>${titleOf(card)}</b>${effects[effect(card)]}</span>${ico('next')}</button>`:'<p>Complete collection · Extra 100 coins</p>')+
- btn('Next · Stage '+s.stage,'battle()')+btn('Team Hub','hub()',true),'hub()','STAGE '+old+'　 /　 '+count+' MOVES')
+ btn('Next · Stage '+s.stage,boss()?'stageMap()':'battle()')+btn('Team Hub','hub()',true),'hub()','STAGE '+old+'　 /　 '+count+(count===1?' MOVE':' MOVES'))
 }
 function settings(){
  let t=s.stats
@@ -649,7 +928,7 @@ function settings(){
  (slot>=0?btn('Export save','downloadJSON(s,&quot;Mittaria-Save&quot;)'):'')+btn('Import save','importPrompt()',true)+btn('Load Game','slots(false)',true)+
  (slot>=0?btn('Restore previous backup','reviewSave(localStorage.getItem(fileKey(slot)+&quot;.backup&quot;))',true):'')+
  btn('How to play','help()',true)+`<p>Manual moves ${t.manual_move||0} · Auto ${t.auto_move||0}<br>How fun was your session?</p><div class="lineup">${[1,2,3,4,5].map(n=>`<button class="${s.rating===n?'active':''}" onclick="rate(${n})">${n}</button>`).join('')}</div>`+
- btn('Export playtest stats','downloadJSON({stats:s.stats,events:s.history},&quot;Mittaria-Playtest&quot;)',true)+btn('Title screen','intro()',true),'closeBox()','SYSTEM　 /　 0.3')
+ btn('Export playtest stats','downloadJSON({stats:s.stats,events:s.history},&quot;Mittaria-Playtest&quot;)',true)+btn('Title screen','intro()',true),'closeBox()','SYSTEM　 /　 0.4')
 }
 async function importSave(el){
  const f=el.files?.[0];el.value=''
@@ -664,8 +943,8 @@ function useSave(){
  try{let old=localStorage.getItem(fileKey(slot));if(old)localStorage.setItem(fileKey(slot)+'.backup',old)}catch{return toast('Cannot back up the current save.')}
  s=pending;pending=null;resume();hub();toast('Game loaded.')
 }
-function flipSetting(k){s[k]=!s[k];document.body.classList.toggle('low',!s.fx);soundStart();save();settings()}
-function help(){modal('Field Guide','<p>Swap two neighbors. Match at least three in a row or column to attack. Hearts heal. A match of four or more grants an extra charge.</p><p>Tap a charged portrait for a free skill. Match the indicated weakness to break armor. Matching only the enemy’s own element deals reduced damage.</p><p>Flame and Frost counter each other. Light and Shade counter each other. Each chain adds 35% damage. A weakness match, a matching skill or the second chain breaks a boss ward layer. Auto stops for bosses.</p>'+btn('Got it','closeBox()'))}
+function flipSetting(k){s[k]=!s[k];if(k==='fx'&&s.fx)portraitRig.mountAll($('#page'));document.body.classList.toggle('low',!s.fx);soundStart();save();settings()}
+function help(){modal('Field Guide','<p>Swap two neighbors. Match at least three in a row or column to attack. Hearts heal. Four in a straight line clears its row or column. Five clears all crystals of the same color. Match on or next to gold seals to break them.</p><p>Tap a charged portrait for a free skill. Match the indicated weakness to break armor. Matching only the enemy’s own element deals reduced damage.</p><p>Flame and Frost counter each other. Light and Shade counter each other. Each chain adds 35% damage. A weakness match, a matching skill or the second chain breaks a boss ward layer. Auto stops for bosses.</p>'+btn('Got it','closeBox()'))}
 const dialogues={
  1:['lo7','Lo','It worked! Try lining up a second match as the crystals fall.'],
  4:['chp5','Michio','Listen. That dragon is calling for help.'],
@@ -704,7 +983,7 @@ function btn(t,fn,b=false){return '<button class="'+(b?'blue':'gold')+'" onclick
 function closeBox(){dialogName='';$('#modal').innerHTML=''}
 const boss=()=>s.stage%5===0,zone=()=>Math.floor((s.stage-1)/5)%4,places=['Falling Land','Burning Forest','Mirror Realm','Way to Gods'],enemies=['Frostwing','Cinder Fox','Veil Wisp','Jade Sentinel'],bosses=['Snowball · Ice Dragon','Void Phoenix','Hollow Empress','Celestial Wyrm'],lvl=()=>s.team.reduce((a,i)=>a+s.lv[i],0)
 function init(){
- closeBox();ward=boss()?2:0;turns=0;started=Date.now();selected=-1;energy=[0,0,0,0];timer=3;hp=maxhp=s.team.reduce((a,n)=>a+health(n),0);foe=cap=Math.round((245+53*s.stage+1.12*s.stage**1.48)*(boss()?1.78:1));fresh();checkpoint()
+ closeBox();ward=boss()?2:0;turns=0;started=Date.now();selected=-1;energy=[0,0,0,0];timer=3;prepareStage();hp=maxhp=s.team.reduce((a,n)=>a+health(n),0);foe=cap=Math.round((245+53*s.stage+1.12*s.stage**1.48)*(boss()?2.14:1.13));fresh();checkpoint()
 }
 const weak=()=>[0,1,2,3][zone()]
 const random=n=>Math.floor(Math.random()*n),adj=(i,j)=>Math.abs(i%7-j%7)+Math.abs(Math.floor(i/7)-Math.floor(j/7))===1
@@ -712,12 +991,12 @@ function matches(){let a=new Set;for(let i=0;i<42;i++)for(let d of [1,7])if((d==
 function swap(i,j){[board[i],board[j]]=[board[j],board[i]]}
 function best(){let v=0,p=null;for(let i=0;i<42;i++)for(let j of [i+1,i+7])if(j<42&&adj(i,j)){swap(i,j);let a=matches(),score=a.reduce((u,x)=>u+(board[x]===4&&hp<maxhp*.55?2:board[x]===weak()?(ward?2.5:1.35):1),0);swap(i,j);if(score>v){v=score;p=[i,j]}}return p}
 function fresh(){do{board=[];for(let i=0;i<42;i++){do{board[i]=random(5)}while(i%7>=2&&board[i]==board[i-1]&&board[i]==board[i-2]||i>=14&&board[i]==board[i-7]&&board[i]==board[i-14])}}while(!best())}
-function draw(a=[],c=''){ $('#grid').innerHTML=board.map((k,i)=>'<button data-i="'+i+'" aria-label="'+elements[k]+'" class="'+(i===selected?'sel':a.includes(i)?c:'')+'">'+gem(k)+'</button>').join('')}
+function draw(a=[],c=''){ $('#grid').innerHTML=board.map((k,i)=>'<button data-i="'+i+'" aria-label="'+elements[k]+'" class="'+(seals.includes(i)?'seal ':'')+(i===selected?'sel':a.includes(i)?c:'')+'">'+gem(k)+'</button>').join('')}
 function burst(t){let el=$('#burst');el.textContent=t;el.getAnimations().forEach(a=>a.cancel());el.animate([{opacity:1,transform:'scale(.75)'},{opacity:1,transform:'scale(1.14)',offset:.25},{opacity:0,transform:'translateY(-32px)'}],{duration:850,fill:'forwards'})}
 function strike(raw,breaks){
  let broken=false
  if(ward&&breaks){ward--;broken=ward===0;if(broken){timer++;track('ward_broken');tone(1160,.34,'sine',0,.08,330)}}
- const amount=ward?Math.min(Math.max(1,foe-1),Math.round(raw*.55)):raw
+ const amount=ward?Math.min(Math.max(0,foe-1),Math.round(raw*.55)):raw
  hit(amount)
  return (broken?'SHATTER!  ':ward?'WARD  ':'')+'−'+amount
 }
@@ -730,11 +1009,11 @@ function hit(n){
 function heal(n){hp=Math.min(maxhp,hp+Math.round(n))}
 async function move(i,j){
  if(view!=='battle'||busy||dialogName||!adj(i,j))return
- busy=true;selected=-1;swap(i,j);draw([i,j],'drop');await pause(175);let a=matches(),chain=0
+ busy=true;selected=-1;swap(i,j);draw([i,j],'drop');await pause(175);let a=matches(),chain=0,previous=energy.slice()
  if(!a.length){swap(i,j);draw();toast('Match three or more crystals.');busy=false;return}
  while(a.length){
  if(!chain){if(!turns)started=Date.now();turns++;track(auto?'auto_move':'manual_move')}
- chain++;s.stats.best_combo=Math.max(s.stats.best_combo||0,chain);spark(a,chain)
+ chain++;s.stats.best_combo=Math.max(s.stats.best_combo||0,chain);const powerMatch=resolveCrystals(a,chain);a=powerMatch.cells;spark(a,chain)
  if(chain>1)heal(maxhp*.05*supports(3))
  s.team.forEach((n,z)=>{if(effect(s.slots[n])===2&&a.some(x=>board[x]===color[n]))energy[z]=Math.min(8,energy[z]+1)})
  draw(a,'pop');let dmg=0
@@ -744,19 +1023,19 @@ async function move(i,j){
  }
  let crit=a.some(x=>board[x]===weak()),resist=!crit&&a.every(x=>board[x]===counters[weak()])
  if(a.length>=4){s.team.forEach((n,z)=>{if(a.some(x=>board[x]===color[n]))energy[z]=Math.min(8,energy[z]+1)});tone(1047,.26,'sine',.08,.05)}
- await pause(210);dmg=Math.round(dmg*(crit?(boss()?1.6:1.35):resist?.75:1)*(1+.35*(chain-1))*(a.length>=5?1.45:a.length===4?1.2:1));let score=strike(dmg,crit||chain===2);burst((crit?'BREAK! ':resist?'RESIST ':a.length>=5?'BURST! ':'')+(chain>1?chain+' COMBO  ':'')+score);renderBattle()
+ await pause(210);dmg=Math.round(dmg*(crit?(boss()?1.6:1.35):resist?.75:1)*(1+.35*(chain-1))*(a.length>=5?1.45:a.length===4?1.2:1));let score=strike(dmg,crit||chain===2);burst((powerMatch.label?powerMatch.label.toUpperCase()+'! ':crit?'BREAK! ':resist?'RESIST ':a.length>=5?'BURST! ':'')+(chain>1?chain+' COMBO  ':'')+score);renderBattle()
  let filled=[]
  for(let x=0;x<7;x++){let col=[];for(let y=35+x;y>=0;y-=7)if(!a.includes(y))col.push(board[y]);for(let y=35+x;y>=0;y-=7){if(!col.length)filled.push(y);board[y]=col.length?col.shift():random(5)}}
  draw(filled,'drop');await pause(235);a=matches()
  }
  if(foe&&--timer<=0){let n=Math.round(((boss()?44:38)+3.3*s.stage**.87)*(boss()?1.55:1));n=Math.round(n*(1-.12*supports(1)));tone(146,.3,'triangle',0,.11,36);hp=Math.max(0,hp-n);timer=3;burst('HP −'+n);$('#party').animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],220)}
- if(!best()){fresh();draw();toast('Board reshuffled')}
+ if(!best()){fresh();draw();toast('Board reshuffled')}else notifyCharge(previous)
  finish()
 }
 async function cast(i){
  if(busy||dialogName)return
  let n=s.team[i];if(energy[i]<8)return toast(spell(n)+' · '+(8-energy[i])+' more '+elements[color[n]])
- busy=true;energy[i]=0;track('skill_used',{hero:n});cutin(n);await pause(s.fx?680:60)
+ busy=true;energy[i]=0;if(chapterStep()===1)objective=1;track('skill_used',{hero:n});cutin(n);await pause(s.fx?680:60)
  let d=Math.round(damage(n)*(color[n]===weak()?1.5:color[n]===counters[weak()]?.75:1));let score=strike(d,color[n]===weak())
  if(!s.mode[n]){
  if([1,5].includes(n))timer+=2
@@ -772,6 +1051,18 @@ function finish(){
 }
 function toggle(v=!auto){if(!v&&busy){auto=false;clearInterval(loop);$("#auto").classList.remove("on");$("#auto").textContent="Auto";return}if(v&&(busy||dialogName||boss()))return boss()?toast('Auto is unavailable in boss battles.'):null;if(v!==auto)track("auto_changed",{enabled:v});auto=v;clearInterval(loop);$('#auto').classList.toggle('on',auto);$('#auto').textContent=auto?'Ⅱ AUTO':'Auto';selected=-1;draw();if(auto)loop=setInterval(()=>{if(busy||dialogName)return;let n=energy.indexOf(8);if(n>=0)cast(n);else move(...best())},1050)}
 const grid=$('#grid')
+grid.onkeydown=e=>{
+ if(busy||dialogName||auto)return
+ const i=Number(e.target.dataset.i)
+ if(!Number.isInteger(i))return
+ let direction={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key]
+ if(direction){e.preventDefault();let j=i+direction;if(j>=0&&j<42&&adj(i,j))grid.children[j].focus()}
+ if(e.key==='Enter'||e.key===' '){
+   e.preventDefault()
+   if(selected>=0&&adj(selected,i))move(selected,i).then(()=>{if(view==='battle')grid.children[i].focus()})
+   else{selected=selected===i?-1:i;draw();grid.children[i].focus()}
+ }
+}
 grid.onpointerdown=e=>{if(busy||dialogName||auto||!e.isPrimary)return;let t=e.target.closest('button');if(t){drag=[+t.dataset.i,e.clientX,e.clientY];grid.setPointerCapture(e.pointerId)}}
 grid.onpointercancel=()=>drag=null
 grid.onpointerup=e=>{if(!drag||busy||dialogName||auto)return;let [i,x,y]=drag;drag=null;let dx=e.clientX-x,dy=e.clientY-y;if(Math.max(Math.abs(dx),Math.abs(dy))>12){let j=i+(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):7*Math.sign(dy));if(j>=0&&j<42)move(i,j)}else if(selected>=0&&adj(selected,i))move(selected,i);else{selected=selected===i?-1:i;draw()}}
@@ -791,5 +1082,5 @@ if(previous)s=previous;else slot=-1
 document.body.style.setProperty('--sky','url('+art.atrium+')')
 document.body.style.setProperty('--fields','url('+art.fields+')')
 document.body.style.setProperty('--keyart','url('+art[12]+')')
-intro();analytics();soundtrack()
+$('#paintDefs').innerHTML=gemPaint();intro();analytics();soundtrack()
 </script></html>
